@@ -1,0 +1,1257 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANCIENT WORLD | جهان باستان</title>
+
+<style>
+:root{
+--paper:#ead8b4;
+--ink:#382719;
+--brown:#563921;
+--gold:#b18a4d;
+--card:#ead8b4;
+--border:#987447;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;color:var(--ink);
+font-family:Georgia,Tahoma,sans-serif;
+background:repeating-linear-gradient(5deg,#d7bd8e,#d7bd8e 2px,#dfc89e 4px);
+background-size:100% 180%;
+animation:paperMove 22s ease-in-out infinite alternate;
+overflow-x:hidden;
+}
+@keyframes paperMove{
+0%{background-position:0 0}
+100%{background-position:0 100%}
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+z-index:20;box-shadow:inset 0 0 65px 22px #54351e66;
+}
+.ambient{
+position:fixed;inset:0;pointer-events:none;z-index:19;overflow:hidden;
+background:radial-gradient(ellipse at 15% 25%,#e8b85c22,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#8e5d3022,transparent 45%);
+}
+.dust{
+position:absolute;inset:-100%;opacity:.38;
+background-image:radial-gradient(circle,#fff0b8 1px,transparent 2px),
+radial-gradient(circle,#c18b3e 1.5px,transparent 2.5px),
+radial-gradient(circle,#fff4cc 1px,transparent 2px);
+background-size:130px 150px,190px 210px,270px 240px;
+background-position:0 0,60px 90px,130px 40px;
+animation:dustFloat 35s linear infinite;
+}
+@keyframes dustFloat{
+0%{transform:translate3d(0,0,0) rotate(0)}
+50%{transform:translate3d(5%,8%,0) rotate(2deg)}
+100%{transform:translate3d(0,0,0) rotate(0)}
+}
+.light-beam{
+position:absolute;width:60vw;height:120vh;top:-20%;left:-70%;
+transform:rotate(25deg);
+background:linear-gradient(90deg,transparent,#ffe0a222,transparent);
+filter:blur(35px);animation:lightMove 18s ease-in-out infinite;
+}
+@keyframes lightMove{
+0%,100%{left:-70%;opacity:0}
+35%,65%{opacity:1}
+55%{left:110%}
+}
+header{
+min-height:440px;display:grid;place-items:center;text-align:center;
+color:#f4dfb5;
+background:linear-gradient(#24170dcc,#382414e8),
+url("https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=1600");
+background-size:cover;background-position:center;
+border-bottom:9px double var(--gold);
+padding:55px 20px;position:relative;overflow:hidden;isolation:isolate;
+}
+header:before{
+content:"";position:absolute;inset:-20%;z-index:-1;
+background:radial-gradient(ellipse at 30% 40%,#d5a24b33,transparent 35%),
+radial-gradient(ellipse at 75% 60%,#e6c17b22,transparent 40%);
+animation:headerGlow 9s ease-in-out infinite alternate;
+}
+@keyframes headerGlow{
+from{transform:translate(-3%,0) scale(1)}
+to{transform:translate(3%,2%) scale(1.15)}
+}
+header h1{
+font-size:clamp(40px,7vw,76px);letter-spacing:4px;margin:10px;
+color:#f8e5bd;text-shadow:0 0 10px #e3b96b88,3px 4px 7px #000;
+animation:titleGlow 3s ease-in-out infinite alternate;
+}
+@keyframes titleGlow{
+from{text-shadow:0 0 8px #d8a64b66,3px 4px 7px #000}
+to{text-shadow:0 0 28px #f6d58c,0 0 48px #b47b32,3px 4px 7px #000}
+}
+header p{font-size:18px;line-height:2}
+.subtitle{color:#dfbc7c;letter-spacing:3px}
+nav{
+position:sticky;top:0;z-index:30;background:#382519f5;
+backdrop-filter:blur(8px);padding:13px;
+display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:15px;
+border-bottom:2px solid var(--gold);box-shadow:0 5px 18px #39261755;
+}
+nav a{color:#f0d6a5;text-decoration:none;transition:.3s}
+nav a:hover{color:white;text-shadow:0 0 12px #e8bd70}
+select,button{
+font:inherit;padding:10px 14px;background:#563921;color:#f7e4bf;
+border:1px solid #b28a4b;cursor:pointer;border-radius:3px;transition:.3s;
+}
+button:hover,select:hover{
+background:#80572f;box-shadow:0 0 15px #b18a4d88;transform:translateY(-2px);
+}
+select option{background:#563921;color:white}
+.container{max-width:1150px;margin:auto;padding:25px 20px}
+.section-title{
+text-align:center;font-size:30px;color:#51341d;margin:48px 0 28px;
+text-shadow:0 2px 2px #fff2;
+}
+.section-title:after{
+content:"";display:block;width:140px;margin:14px auto;
+border-bottom:3px double #97713e;animation:lineGlow 4s ease-in-out infinite alternate;
+}
+@keyframes lineGlow{
+from{width:100px;opacity:.5}
+to{width:180px;opacity:1}
+}
+.intro{
+text-align:center;max-width:800px;margin:30px auto;
+line-height:2.2;font-size:17px;
+}
+.paper{
+position:relative;
+background:radial-gradient(ellipse at 0 0,#b18c5c55,transparent 35%),
+radial-gradient(ellipse at 100% 100%,#99704444,transparent 35%),var(--card);
+border:5px double var(--border);outline:1px solid #6f4c2c;outline-offset:4px;
+padding:25px;margin:32px 0;box-shadow:0 12px 25px #39261744;
+transition:box-shadow .4s;
+}
+.paper:hover{box-shadow:0 18px 35px #39261766,0 0 18px #b18a4d44}
+.paper:before,.paper:after{
+content:"";position:absolute;width:42px;height:42px;border-color:#8d6639;
+border-style:solid;pointer-events:none;
+}
+.paper:before{top:5px;right:5px;border-width:2px 2px 0 0}
+.paper:after{bottom:5px;left:5px;border-width:0 0 2px 2px}
+.civilization{scroll-margin-top:90px;margin-bottom:42px;animation:cardAppear .8s ease both}
+@keyframes cardAppear{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+.civilization h2{color:#6b431f;font-size:27px;border-bottom:1px solid #ad8957;padding-bottom:13px}
+.details{line-height:2.15;font-size:15px}
+.details p{margin:7px 0}
+.king-box{
+display:flex;align-items:center;gap:25px;flex-wrap:wrap;
+margin-top:22px;border-top:1px solid #b18b57;padding-top:20px;
+}
+.portrait-frame{
+width:190px;height:245px;flex:none;padding:9px;
+background:linear-gradient(135deg,#6b4828,#d2ad6b 22%,#77502c 45%,#e1c38b 65%,#634326);
+border:3px ridge #a47b42;box-shadow:0 5px 12px #39261766;
+position:relative;transition:transform .45s,box-shadow .45s;
+}
+.portrait-frame:hover{transform:scale(1.055) rotate(-1deg);box-shadow:0 12px 25px #39261788}
+.portrait-frame img{
+width:100%;height:100%;object-fit:cover;display:block;
+border:2px solid #4d321c;background:#d9c397;
+}
+.king-text{flex:1;min-width:180px;line-height:2}
+.small{font-size:12px;opacity:.85}
+.action-row{margin-top:16px}
+.flag-box{
+display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+padding:15px;margin:18px 0;background:#b18a4d18;
+border:2px dashed #987447;
+}
+.flag{
+font-size:65px;line-height:1.3;
+padding:5px 15px;background:#fff8e8;border:2px solid #987447;
+border-radius:5px;
+}
+.info-panel{
+padding:17px;margin-top:18px;background:#b18a4d12;
+border:1px solid #b18a4d;line-height:2;
+}
+.info-panel h3{margin-top:0;color:#70481f}
+.info-panel li{margin:6px 0}
+.invention-list{columns:2;column-gap:30px}
+#mapCanvas{
+width:100%;height:auto;min-height:300px;background:#d8c79e;
+border:6px double #886239;display:block;
+}
+.map-wrap{position:relative;margin-top:18px}
+#mapCanvas .land{fill:#f0e2c3;stroke:#8c7653;stroke-width:.65}
+#mapCanvas .selected{fill:#bd8240;stroke:#603b1c;stroke-width:1.1}
+.map-note{line-height:2;font-size:13px}
+.map-controls,.compare-controls{
+display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0;
+}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare-card{
+background:#ddc69d;padding:18px;border:3px double #87613a;
+line-height:2;min-width:0;transition:.35s;
+}
+.compare-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px #39261744}
+.compare-card h3{text-align:center;border-bottom:1px solid #98764c;padding-bottom:10px}
+.weather-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:20px 0;
+}
+.weather-card{
+background:#ddc69d;border:2px solid #987447;padding:15px;
+text-align:center;line-height:2;border-radius:6px;transition:.3s;
+}
+.weather-card:hover{transform:translateY(-4px);box-shadow:0 8px 18px #39261744}
+.weather-temp{font-size:30px;font-weight:bold;color:#875a27}
+.game-result{
+margin-top:20px;text-align:center;padding:20px;line-height:2;
+background:#b18a4d18;border:2px dashed #987447;min-height:90px;
+}
+.game-result h2{color:#765020}
+footer{
+background:#382519;color:#e9d3aa;text-align:center;padding:32px;
+line-height:2;border-top:6px double #a17c48;
+}
+footer h2{text-shadow:0 0 15px #d6a85c}
+body.theme-dark{
+--paper:#252525;--ink:#eee2c8;--brown:#171717;
+--gold:#b18a4d;--card:#30302d;--border:#987447;
+background:repeating-linear-gradient(5deg,#202020,#202020 2px,#292929 4px);
+color:#eee2c8;
+}
+body.theme-dark .paper{color:#eee2c8}
+body.theme-dark .section-title,body.theme-dark .civilization h2{color:#e4c58e}
+body.theme-dark .compare-card,body.theme-dark .weather-card{background:#39352e;color:#eee2c8}
+body.theme-dark #mapCanvas{background:#35332d}
+body.theme-dark .info-panel{background:#ffffff08}
+body.theme-light{
+--paper:#fffaf0;--ink:#30271d;--brown:#eee2c9;
+--gold:#b18a4d;--card:#fffaf0;--border:#987447;
+background:#f8f3e8;color:#30271d;animation:none;
+}
+body.theme-light .paper{background:#fffaf0;color:#30271d}
+body.theme-light .section-title,body.theme-light .civilization h2{color:#684725}
+body.theme-light .compare-card,body.theme-light .weather-card{background:#f4ead6}
+body.theme-light .dust{opacity:.12}
+body.theme-light:before{box-shadow:inset 0 0 30px 10px #54351e18}
+[dir="ltr"] .civilization h2{text-align:left}
+[dir="ltr"] .section-title{text-align:center}
+@media(max-width:650px){
+.compare-grid{grid-template-columns:1fr}
+.paper{padding:17px}
+.portrait-frame{width:155px;height:205px}
+header{min-height:340px}
+.invention-list{columns:1}
+.flag{font-size:50px}
+}
+</style>
+</head>
+
+<body>
+<div class="ambient"><div class="dust"></div><div class="light-beam"></div></div>
+
+<header>
+<div>
+<div class="subtitle">THE GREAT CIVILIZATIONS</div>
+<h1>ANCIENT WORLD</h1>
+<p id="heroText">سفری به شکوه تمدن‌ها و امپراتوری‌های تاریخ</p>
+<p>✦ ━━━━━━━━━━━━━ ✦</p>
+<p id="heroBottom">برای کشف تاریخ به پایین بروید ↓</p>
+</div>
+</header>
+
+<nav>
+<a href="#civilizations" data-i="navCivilizations">تمدن‌ها</a>
+<a href="#worldmap" data-i="navMap">نقشه جهان</a>
+<a href="#comparison" data-i="navCompare">مقایسه</a>
+<a href="#warGame" data-i="navWar">نبرد تمدن‌ها</a>
+<a href="#liveWeather" data-i="navWeather">آب‌وهوا</a>
+<select id="language" aria-label="Language">
+<option value="fa">🇮🇷 فارسی</option>
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+<select id="themeSelect" aria-label="Theme">
+<option value="default">📜 پیش‌فرض</option>
+<option value="dark">🌙 تاریک</option>
+<option value="light">☀️ روشن</option>
+</select>
+</nav>
+
+<main class="container">
+<p class="intro" id="introText">
+در این دانشنامه با تمدن‌هایی آشنا می‌شویم که مسیر تاریخ بشر را تغییر دادند؛
+از نخستین شهرها تا امپراتوری‌های بزرگ.
+</p>
+
+<h2 class="section-title" id="civilizations" data-i="civilizationsTitle">
+تمدن‌های تاریخی — از کهن‌ترین به جدیدترین
+</h2>
+<div id="civilizationList"></div>
+
+<h2 class="section-title" id="worldmap" data-i="mapTitle">نقشه جهان تاریخی</h2>
+<section class="paper">
+<h3 data-i="mapHeading">نقشه جهان با مرز کشورهای امروزی</h3>
+<p class="map-note" data-i="mapExplanation">
+با انتخاب تمدن، کشورهای امروزیِ مرتبط به‌صورت تقریبی رنگی می‌شوند.
+این نمایش بازسازی دقیق مرزهای تاریخی نیست.
+</p>
+<div class="map-controls">
+<select id="mapSelect"></select>
+<button id="mapGo" data-i="mapButton">نمایش تمدن روی نقشه</button>
+</div>
+<div class="map-wrap">
+<svg id="mapCanvas" viewBox="0 0 960 500" role="img">
+<text x="480" y="245" text-anchor="middle" fill="#563921">Loading map...</text>
+</svg>
+</div>
+<p class="map-note" id="mapStatus">برای شروع یک تمدن انتخاب کن.</p>
+</section>
+
+<h2 class="section-title" id="comparison" data-i="compareTitle">مقایسه تمدن‌ها</h2>
+<section class="paper">
+<h3 data-i="compareHeading">دو تمدن را انتخاب و مقایسه کن</h3>
+<div class="compare-controls">
+<select id="firstEmpire"></select>
+<select id="secondEmpire"></select>
+<button id="compareButton" data-i="compareButton">مقایسه تمدن‌ها</button>
+</div>
+<div id="comparisonResult" class="compare-grid"></div>
+</section>
+
+<h2 class="section-title" id="warGame" data-i="warTitle">⚔️ نبرد تمدن‌ها</h2>
+<section class="paper">
+<h3 data-i="warHeading">فرماندهی دو تمدن را انتخاب کن!</h3>
+<p data-i="warExplain">دو تمدن را انتخاب کن؛ نتیجه نبرد به‌صورت تصادفی شبیه‌سازی می‌شود.</p>
+<div class="compare-controls">
+<select id="warFirst"></select>
+<select id="warSecond"></select>
+<button id="startWar" data-i="warStart">شروع نبرد ⚔️</button>
+</div>
+<div class="game-result" id="warResult">آماده‌ای فرمانده؟</div>
+</section>
+
+<h2 class="section-title" id="liveWeather" data-i="weatherTitle">🌍 آب‌وهوای زنده ۲۰ شهر</h2>
+<section class="paper">
+<h3 data-i="weatherHeading">آب‌وهوای فعلی شهرهای جهان</h3>
+<p data-i="weatherExplain">دمای فعلی، دمای احساسی، رطوبت و سرعت باد؛ اطلاعات با اتصال به اینترنت دریافت می‌شوند.</p>
+<p id="weatherStatus">در حال دریافت اطلاعات هواشناسی...</p>
+<div id="weatherGrid" class="weather-grid"></div>
+<button id="refreshWeather" data-i="refreshWeather">🔄 به‌روزرسانی آب‌وهوا</button>
+</section>
+</main>
+
+<footer>
+<h2>ANCIENT WORLD</h2>
+<p data-i="footerDescription">دانشنامه تمدن‌ها و امپراتوری‌های جهان</p>
+<p>History • Empires • Civilizations</p>
+<p style="margin-top:22px;border-top:1px solid #a17c48;padding-top:15px">
+ساخته شده توسط <strong>mohammadkiyan rahimi</strong>
+</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+
+<script>
+const empires=[
+{
+id:"mesopotamia",name:"بین‌النهرین",en:"Mesopotamia",hi:"मेसोपोटामिया",es:"Mesopotamia",
+start:"حدود ۳۵۰۰ ق.م",end:"چندین دوره تاریخی",
+peak:"حدود ۲۹۰۰ ق.م تا دوره‌های بعد؛ دولت واحدی نبود",
+area:"برای کل بین‌النهرین عدد واحدی وجود ندارد؛ مساحت به حکومت و دوره بستگی داشت.",
+capital:"اور، بابل، نینوا",
+army:"ارتش‌های شهری و پادشاهی؛ پیاده‌نظام و ارابه‌های جنگی",
+language:"سومری، اکدی و آرامی؛ خط میخی و الفبایی آرامی",
+religion:"چندخدایی بین‌النهرینی",
+king:"حمورابی",kingEn:"Hammurabi",img:"hamurabi.jpg",
+desc:"زادگاه شهرنشینی، خط میخی و حکومت‌های کهن.",
+coords:[33,44],countries:["IRQ"],flag:"🇮🇶",
+facts:{
+en:["Birthplace of cities, cuneiform writing and early states.","Ur, Babylon and Nineveh","c. 3500 BCE","Many periods; no single end date","Varied by kingdom","City armies, infantry and war chariots","Sumerian, Akkadian and Aramaic; cuneiform","Mesopotamian polytheism","Hammurabi"],
+hi:["नगरों, कीलाक्षर लिपि और प्रारंभिक राज्यों का उद्गम क्षेत्र।","ऊर, बाबिल और नीनवे","लगभग 3500 ईसा पूर्व","कई काल; कोई एक अंतिम तिथि नहीं","राज्य के अनुसार अलग-अलग","नगर सेनाएँ, पैदल सैनिक और युद्ध रथ","सुमेरियन, अक्कादी और अरामी; कीलाक्षर","मेसोपोटामिया का बहुदेववाद","हम्मुराबी"],
+es:["Cuna de las ciudades, la escritura cuneiforme y los primeros Estados.","Ur, Babilonia y Nínive","c. 3500 a. C.","Varios períodos; no tuvo una fecha final única","Variaba según el reino","Ejércitos urbanos, infantería y carros de guerra","Sumerio, acadio y arameo; escritura cuneiforme","Politeísmo mesopotámico","Hammurabi"]
+},
+inventions:{
+fa:["خط میخی و ثبت نوشتاری","چرخ و ارابه","سامانه‌های حسابداری","تقویم و دانش نجوم","قوانین مکتوب مانند قانون حمورابی","سامانه‌های آبیاری"],
+en:["Cuneiform writing","The wheel and wheeled vehicles","Early accounting systems","Calendars and astronomy","Written law codes","Irrigation canals"],
+hi:["कीलाक्षर लेखन","पहिया और वाहन","लेखा प्रणालियाँ","पंचांग और खगोल विज्ञान","लिखित कानून संहिताएँ","सिंचाई नहरें"],
+es:["Escritura cuneiforme","La rueda y los vehículos","Sistemas contables","Calendarios y astronomía","Códigos legales escritos","Canales de irrigación"]
+},
+religion:{
+fa:"دین غالب: باورهای چندخدایی سومری، اکدی و بابلی؛ پرستش خدایانی مانند مردوک، ایشتار و اِنلیل.",
+en:"Main religion: Mesopotamian polytheism, with gods such as Marduk, Ishtar and Enlil.",
+hi:"प्रमुख धर्म: मेसोपोटामिया का बहुदेववाद; मर्दुक, इश्तर और एनलिल जैसे देवता।",
+es:"Religión predominante: politeísmo mesopotámico, con dioses como Marduk, Ishtar y Enlil."
+},
+wars:{
+fa:"پیروزی‌ها و فتوحات مهم: گسترش بابل در زمان حمورابی؛ فتوحات آشوریان در خاور نزدیک.",
+en:"Notable victories: Babylon's expansion under Hammurabi; Assyrian conquests across the Near East.",
+hi:"प्रमुख विजय: हम्मुराबी के समय बाबिल का विस्तार; निकट पूर्व में असीरियाई विजय।",
+es:"Victorias destacadas: expansión de Babilonia bajo Hammurabi y conquistas asirias en Oriente Próximo."
+},
+last:{
+fa:"آخرین نبرد مهمِ امپراتوری نو-بابلی: جنگ با سپاه کوروش هخامنشی و سقوط بابل در ۵۳۹ ق.م.",
+en:"Last major conflict of the Neo-Babylonian Empire: war against Cyrus the Great; Babylon fell in 539 BCE.",
+hi:"नव-बाबिली साम्राज्य का अंतिम बड़ा संघर्ष: साइरस महान के विरुद्ध युद्ध; 539 ईसा पूर्व में बाबिल का पतन।",
+es:"Último gran conflicto del Imperio neobabilónico: guerra contra Ciro el Grande; Babilonia cayó en 539 a. C."
+}
+},
+{
+id:"egypt",name:"مصر باستان",en:"Ancient Egypt",hi:"प्राचीन मिस्र",es:"Antiguo Egipto",
+start:"حدود ۳۱۰۰ ق.م",end:"۳۰ ق.م؛ پایان پادشاهی مستقل",
+peak:"حدود ۱۴۵۰ ق.م؛ دورهٔ تحوتمس سوم",
+area:"حدود ۱ میلیون کیلومتر مربع در اوج قلمرو پادشاهی نو؛ تخمینی",
+capital:"ممفیس، تبس و مراکز دیگر",
+army:"پیاده‌نظام، کمانداران، ارابه‌های جنگی و ناوگان",
+language:"مصری باستان؛ هیروگلیف، هیراتیک و دموتیک",
+religion:"چندخدایی مصری",
+king:"تحوتمس سوم",kingEn:"Thutmose III",img:"tahutamus.jpg",
+desc:"تمدنی در کنار نیل، مشهور به اهرام، معابد و پادشاهی‌های دیرپا.",
+coords:[26,30],countries:["EGY","SDN","ISR","LBN","SYR","JOR"],flag:"🇪🇬",
+facts:{
+en:["A Nile civilization famous for pyramids, temples and long-lasting kingdoms.","Memphis, Thebes and other centers","c. 3100 BCE","30 BCE; end of independent pharaonic rule","c. 1450 BCE; New Kingdom","Infantry, archers, chariots and navy","Ancient Egyptian; hieroglyphic, hieratic and demotic scripts","Ancient Egyptian polytheism","Thutmose III"],
+hi:["नील नदी की सभ्यता, पिरामिडों और मंदिरों के लिए प्रसिद्ध।","मेम्फिस, थीब्स और अन्य केंद्र","लगभग 3100 ईसा पूर्व","30 ईसा पूर्व; स्वतंत्र फ़राओ शासन का अंत","लगभग 1450 ईसा पूर्व; नवीन साम्राज्य","पैदल सेना, धनुर्धर, रथ और नौसेना","प्राचीन मिस्री भाषा और चित्रलिपि","प्राचीन मिस्री बहुदेववाद","थुतमोस तृतीय"],
+es:["Civilización del Nilo, famosa por sus pirámides, templos y largos períodos dinásticos.","Menfis, Tebas y otros centros","c. 3100 a. C.","30 a. C.; fin del gobierno faraónico independiente","c. 1450 a. C.; Imperio Nuevo","Infantería, arqueros, carros y flota","Egipcio antiguo; jeroglífico, hierático y demótico","Politeísmo egipcio antiguo","Tutmosis III"]
+},
+inventions:{
+fa:["پاپیروس برای نوشتن","تقویم خورشیدی","پیشرفت پزشکی و جراحی","هندسه و اندازه‌گیری","معماری سنگی و اهرام","فن کشتی‌سازی"],
+en:["Papyrus writing material","Solar calendar","Medical and surgical knowledge","Geometry and surveying","Monumental stone architecture","Shipbuilding"],
+hi:["पपीरस लेखन सामग्री","सौर पंचांग","चिकित्सा और शल्य ज्ञान","ज्यामिति और मापन","विशाल पत्थर की वास्तुकला","जहाज़ निर्माण"],
+es:["Papiro para escribir","Calendario solar","Conocimientos médicos y quirúrgicos","Geometría y medición","Arquitectura monumental de piedra","Construcción naval"]
+},
+religion:{
+fa:"دین غالب: چندخدایی مصری؛ خدایانی مانند رع، آمون، ایزیس و اوزیریس.",
+en:"Main religion: Egyptian polytheism, including Ra, Amun, Isis and Osiris.",
+hi:"प्रमुख धर्म: मिस्री बहुदेववाद; रा, आमुन, आइसिस और ओसिरिस जैसे देवता।",
+es:"Religión predominante: politeísmo egipcio, con Ra, Amón, Isis y Osiris."
+},
+wars:{
+fa:"پیروزی‌های مهم: نبرد مگیدو در زمان تحوتمس سوم؛ نبردهای رامسس دوم در شام.",
+en:"Notable victories: Battle of Megiddo under Thutmose III; campaigns of Ramesses II in the Levant.",
+hi:"प्रमुख विजय: थुतमोस तृतीय के समय मेगिद्दो का युद्ध; रामेसेस द्वितीय के लेवांत अभियान।",
+es:"Victorias destacadas: batalla de Megido bajo Tutmosis III y campañas de Ramsés II en el Levante."
+},
+last:{
+fa:"آخرین جنگ بزرگ برای استقلال مصر بطلمیوسی: جنگ‌های داخلی روم و نبرد آکتیوم در ۳۱ ق.م؛ مصر در ۳۰ ق.م به روم پیوست.",
+en:"The final struggle of Ptolemaic independence came during the Roman civil wars, especially Actium in 31 BCE; Egypt became Roman in 30 BCE.",
+hi:"टॉलेमिक मिस्र की स्वतंत्रता का अंतिम संघर्ष रोमन गृहयुद्ध और 31 ईसा पूर्व के एक्टियम युद्ध में हुआ; 30 ईसा पूर्व में मिस्र रोम का हिस्सा बना।",
+es:"La última lucha por la independencia ptolemaica ocurrió durante las guerras civiles romanas, especialmente Accio en 31 a. C.; Egipto pasó a Roma en 30 a. C."
+}
+},
+{
+id:"india",name:"هند باستان",en:"Ancient India",hi:"प्राचीन भारत",es:"India antigua",
+start:"حدود ۲۶۰۰ ق.م؛ تمدن دره سند",end:"چندین دوره و حکومت",
+peak:"حدود ۲۵۰ ق.م؛ امپراتوری مائوریا در زمان آشوکا",
+area:"حدود ۵ میلیون کیلومتر مربع برای مائوریا؛ برآورد",
+capital:"هاراپا، موهنجودارو؛ سپس پاتالی‌پوترا",
+army:"فیل‌های جنگی، پیاده‌نظام و سواره‌نظام",
+language:"سانسکریت، پراکریت و زبان‌های دره سند؛ براهمی و خروشتی",
+religion:"سنت‌های ودایی، هندو، بودایی و جَینی",
+king:"آشوکا",kingEn:"Ashoka",img:"ashuka.jpg",
+desc:"از تمدن دره سند تا امپراتوری‌های بزرگ شبه‌قاره.",
+coords:[25,78],countries:["IND","PAK","BGD","NPL","AFG"],flag:"🇮🇳",
+facts:{
+en:["From the Indus Valley civilization to great empires of the subcontinent.","Harappa, Mohenjo-daro and Pataliputra","c. 2600 BCE","Many periods and kingdoms","Mauryan Empire under Ashoka, c. 250 BCE","War elephants, infantry and cavalry","Sanskrit, Prakrit and Indus languages; Brahmi and Kharosthi scripts","Vedic traditions, Hinduism, Buddhism and Jainism","Ashoka"],
+hi:["सिंधु घाटी सभ्यता से उपमहाद्वीप के महान साम्राज्यों तक।","हड़प्पा, मोहनजोदड़ो और पाटलिपुत्र","लगभग 2600 ईसा पूर्व","अनेक काल और राज्य","अशोक के समय मौर्य साम्राज्य, लगभग 250 ईसा पूर्व","युद्ध हाथी, पैदल सेना और घुड़सवार","संस्कृत, प्राकृत और सिंधु भाषाएँ; ब्राह्मी और खरोष्ठी लिपियाँ","वैदिक परंपराएँ, हिंदू धर्म, बौद्ध धर्म और जैन धर्म","अशोक"],
+es:{
+0:"Desde la civilización del valle del Indo hasta los grandes imperios del subcontinente.",
+1:"Harappa, Mohenjo-Daro y Pataliputra",2:"c. 2600 a. C.",3:"Varios períodos y reinos",
+4:"Imperio maurya bajo Ashoka, c. 250 a. C.",5:"Elefantes de guerra, infantería y caballería",
+6:"Sánscrito, prácrito y lenguas del Indo; escrituras brahmi y kharosthi",
+7:"Tradiciones védicas, hinduismo, budismo y jainismo",8:"Ashoka"
+}
+},
+inventions:{
+fa:["گسترش دانش ریاضی و رقم صفر","پیشرفت پزشکی آیورودا","فولاد ووتز","شهرسازی و فاضلاب دره سند","پنبه‌بافی و نساجی","پیشرفت هندسه و نجوم"],
+en:["Indian numerals and the development of zero","Ayurvedic medicine","Wootz steel","Indus urban planning and drainage","Cotton textiles","Mathematics and astronomy"],
+hi:["भारतीय अंक और शून्य का विकास","आयुर्वेदिक चिकित्सा","वूट्ज़ इस्पात","सिंधु नगर योजना और जल निकासी","सूती वस्त्र","गणित और खगोल विज्ञान"],
+es:["Numeración india y desarrollo del cero","Medicina ayurvédica","Acero wootz","Urbanismo y drenaje del Indo","Textiles de algodón","Matemáticas y astronomía"]
+},
+religion:{
+fa:"دین‌های مهم: سنت‌های ودایی و هندو، بودایی و جینی؛ در دوره‌های مختلف سهم و نفوذ آن‌ها تغییر می‌کرد.",
+en:"Major religions: Vedic traditions, Hinduism, Buddhism and Jainism; their influence changed over time.",
+hi:"प्रमुख धर्म: वैदिक परंपराएँ, हिंदू धर्म, बौद्ध धर्म और जैन धर्म; अलग-अलग काल में उनका प्रभाव बदलता रहा।",
+es:"Religiones principales: tradiciones védicas, hinduismo, budismo y jainismo; su influencia varió según la época."
+},
+wars:{
+fa:"پیروزی‌های مهم: فتوحات چندراگوپتا مائوریا؛ گسترش قلمرو مائوریا. آشوکا پس از جنگ کالینگا به سیاست گسترش نظامی روی نیاورد.",
+en:"Notable victories: Chandragupta Maurya's conquests and Mauryan expansion. Ashoka turned away from major conquest after the Kalinga War.",
+hi:"प्रमुख विजय: चंद्रगुप्त मौर्य की विजय और मौर्य विस्तार। कलिंग युद्ध के बाद अशोक ने बड़े सैन्य अभियानों से दूरी बनाई।",
+es:"Victorias destacadas: conquistas de Chandragupta Maurya y expansión maurya. Tras la guerra de Kalinga, Ashoka se apartó de las grandes conquistas."
+},
+last:{
+fa:"برای تمدن هند باستان جنگ پایانی واحدی وجود ندارد؛ در دوره مائوریا، جنگ کالینگا در حدود ۲۶۱ ق.م از آخرین جنگ‌های بزرگ آشوکا بود.",
+en:"Ancient India had no single final war. In the Mauryan period, the Kalinga War (c. 261 BCE) was among Ashoka's last major campaigns.",
+hi:"प्राचीन भारत का कोई एक अंतिम युद्ध नहीं था। मौर्य काल में लगभग 261 ईसा पूर्व का कलिंग युद्ध अशोक के अंतिम बड़े अभियानों में था।",
+es:"La India antigua no tuvo una única guerra final. En época maurya, la guerra de Kalinga (c. 261 a. C.) fue una de las últimas grandes campañas de Ashoka."
+}
+},
+{
+id:"china",name:"چین باستان",en:"Ancient China",hi:"प्राचीन चीन",es:"China antigua",
+start:"حدود ۱۶۰۰ ق.م؛ دودمان شانگ",end:"۱۹۱۲ م؛ پایان امپراتوری چین",
+peak:"حدود ۵۰ ق.م؛ هان غربی",
+area:"حدود ۶ میلیون کیلومتر مربع برای هان؛ تخمینی",
+capital:"آن‌یانگ، شی‌آن، لوئویانگ و پایتخت‌های دیگر",
+army:"پیاده‌نظام، کمانداران، ارابه و سپس سواره‌نظام",
+language:"چینی باستان؛ نویسه‌های چینی",
+religion:"آیین نیاپرستی، کنفوسیوسی، دائویی و بودایی",
+king:"چین شی هوانگ",kingEn:"Qin Shi Huang",img:"chinshihwang.jpg",
+desc:"دودمان‌های کهن، یکپارچگی سیاسی و سنت‌های فرهنگی پیوسته.",
+coords:[35,105],countries:["CHN","MNG","VNM","PRK","KOR"],flag:"🇨🇳",
+facts:{
+en:["Ancient dynasties, political unification and a continuous cultural tradition.","Anyang, Xi'an and Luoyang","c. 1600 BCE; Shang dynasty","1912 CE; end of imperial rule","Western Han, around 50 BCE","Infantry, archers, chariots and cavalry","Ancient Chinese; Chinese characters","Ancestor worship, Confucianism, Daoism and Buddhism","Qin Shi Huang"],
+hi:["प्राचीन राजवंश, राजनीतिक एकीकरण और निरंतर सांस्कृतिक परंपरा।","आनयांग, शीआन और लुओयांग","लगभग 1600 ईसा पूर्व; शांग राजवंश","1912 ईस्वी; साम्राज्य का अंत","पश्चिमी हान, लगभग 50 ईसा पूर्व","पैदल सेना, धनुर्धर, रथ और घुड़सवार","प्राचीन चीनी भाषा; चीनी अक्षर","पूर्वज पूजा, कन्फ्यूशीवाद, दाओवाद और बौद्ध धर्म","छिन शी हुआंग"],
+es:["Antiguas dinastías, unificación política y una tradición cultural continua.","Anyang, Xi'an y Luoyang","c. 1600 a. C.; dinastía Shang","1912 d. C.; fin del imperio","Han occidental, alrededor de 50 a. C.","Infantería, arqueros, carros y caballería","Chino antiguo; caracteres chinos","Culto a los antepasados, confucianismo, taoísmo y budismo","Qin Shi Huang"]
+},
+inventions:{
+fa:["کاغذ","چاپ با قالب","باروت","قطب‌نما","ابریشم‌سازی","ساعت‌ها و ابزارهای نجومی"],
+en:["Paper","Woodblock printing","Gunpowder","Compass","Silk production","Clocks and astronomical instruments"],
+hi:["कागज़","लकड़ी के ब्लॉक से छपाई","बारूद","कम्पास","रेशम उत्पादन","घड़ियाँ और खगोलीय उपकरण"],
+es:["Papel","Impresión xilográfica","Pólvora","Brújula","Producción de seda","Relojes e instrumentos astronómicos"]
+},
+religion:{
+fa:"باورها و سنت‌های مهم: نیاپرستی، کنفوسیوسی، دائویی و بودایی؛ ترکیب آن‌ها در دوره‌ها و مناطق مختلف متفاوت بود.",
+en:"Major traditions: ancestor veneration, Confucianism, Daoism and Buddhism; their influence varied by era and region.",
+hi:"प्रमुख परंपराएँ: पूर्वज पूजा, कन्फ्यूशीवाद, दाओवाद और बौद्ध धर्म; प्रभाव काल और क्षेत्र के अनुसार बदलता रहा।",
+es:"Tradiciones principales: veneración de antepasados, confucianismo, taoísmo y budismo; su influencia varió según la época y la región."
+},
+wars:{
+fa:"پیروزی‌های مهم: یکپارچه‌سازی چین به دست چین شی هوانگ؛ فتوحات دودمان هان در آسیای مرکزی.",
+en:"Notable victories: Qin unification under Qin Shi Huang; Han campaigns and expansion into Central Asia.",
+hi:"प्रमुख विजय: छिन शी हुआंग के अधीन चीन का एकीकरण; मध्य एशिया में हान अभियानों का विस्तार।",
+es:"Victorias destacadas: unificación de China por Qin Shi Huang y expansión de los Han hacia Asia Central."
+},
+last:{
+fa:"برای امپراتوری چین جنگ پایانی واحدی وجود ندارد؛ آخرین جنگ بزرگ دودمان چینگ، انقلاب شین‌های ۱۹۱۱ تا ۱۹۱۲ بود که به پایان سلطنت انجامید.",
+en:"There was no single final war for all imperial China. The Qing dynasty's final major conflict was the 1911–1912 Xinhai Revolution, which ended the monarchy.",
+hi:"साम्राज्यकालीन चीन का एक ही अंतिम युद्ध नहीं था। छिंग राजवंश का अंतिम बड़ा संघर्ष 1911–1912 की शिनहाई क्रांति थी, जिसने राजतंत्र समाप्त किया।",
+es:"No hubo una única guerra final para toda la China imperial. El último gran conflicto Qing fue la Revolución de Xinhai de 1911–1912, que puso fin a la monarquía."
+}
+},
+{
+id:"persia",name:"هخامنشیان",en:"Achaemenid Empire",hi:"आकेमेनिड साम्राज्य",es:"Imperio aqueménida",
+start:"۵۵۰ ق.م",end:"۳۳۰ ق.م",
+peak:"حدود ۵۰۰ ق.م؛ دوره داریوش یکم",
+area:"حدود ۵ تا ۵٫۵ میلیون کیلومتر مربع در اوج؛ تخمینی",
+capital:"پاسارگاد، شوش، تخت جمشید و بابل",
+army:"ارتش چندقومیتی، سواره‌نظام، کمانداران و سپاه جاویدان",
+language:"فارسی باستان، ایلامی، بابلی و آرامی؛ خط میخی و آرامی",
+religion:"باورهای ایرانی باستان و تنوع دینی در قلمرو",
+king:"کوروش بزرگ",kingEn:"Cyrus the Great",img:"kurosh.jpg",
+desc:"شاهنشاهی بنیان‌گذاری‌شده به دست کوروش بزرگ؛ گسترده از آسیای مرکزی تا مصر و بالکان.",
+coords:[32,53],countries:["IRN","IRQ","TUR","SYR","LBN","ISR","JOR","EGY","AFG","PAK","UZB","TKM","ARM","AZE","GEO","GRC","BGR"],flag:"🇮🇷",
+facts:{
+en:["Founded by Cyrus the Great; stretched from Central Asia to Egypt and the Balkans.","Pasargadae, Susa, Persepolis and Babylon","550 BCE","330 BCE","c. 500 BCE; Darius I","Multi-ethnic army, cavalry, archers and the Immortals","Old Persian, Elamite, Babylonian and Aramaic","Ancient Iranian traditions; religious diversity","Cyrus the Great"],
+hi:["साइरस महान द्वारा स्थापित; मध्य एशिया से मिस्र और बाल्कन तक फैला।","पासारगादे, सूसा, पर्सेपोलिस और बाबिल","550 ईसा पूर्व","330 ईसा पूर्व","लगभग 500 ईसा पूर्व; दारायवहु प्रथम","बहुजातीय सेना, घुड़सवार, धनुर्धर और अमर सैनिक","प्राचीन फ़ारसी, एलामाइट, बाबिली और अरामी","प्राचीन ईरानी परंपराएँ; धार्मिक विविधता","साइरस महान"],
+es:["Fundado por Ciro el Grande; se extendió desde Asia Central hasta Egipto y los Balcanes.","Pasargada, Susa, Persépolis y Babilonia","550 a. C.","330 a. C.","c. 500 a. C.; Darío I","Ejército multiétnico, caballería, arqueros e Inmortales","Persa antiguo, elamita, babilonio y arameo","Tradiciones iranias antiguas; diversidad religiosa","Ciro el Grande"]
+},
+inventions:{
+fa:["شبکه راه شاهی","سامانه چاپار و پست","قنات و مهندسی آب","باغ‌سازی ایرانی","مدیریت ساتراپی‌ها","مهندسی پل و سازه"],
+en:["Royal Road network","Organized courier and postal system","Qanat water engineering","Persian garden design","Satrapy administration","Bridge and structural engineering"],
+hi:["शाही सड़क नेटवर्क","डाक और संदेशवाहक व्यवस्था","क़नात जल प्रणाली","फ़ारसी उद्यान शैली","क्षत्रप प्रशासन","पुल और संरचनात्मक अभियांत्रिकी"],
+es:["Red de caminos reales","Sistema postal y de mensajería","Ingeniería hidráulica de qanats","Diseño de jardines persas","Administración de satrapías","Ingeniería de puentes y estructuras"]
+},
+religion:{
+fa:"باور غالب در میان ایرانیان: سنت‌های دینی ایرانی باستان؛ زرتشتی‌گری در دوره هخامنشیان حضور داشت، اما قلمرو چنددینی بود.",
+en:"Among Persians, ancient Iranian religious traditions were important; Zoroastrian traditions existed, while the empire was religiously diverse.",
+hi:"फ़ारसियों में प्राचीन ईरानी धार्मिक परंपराएँ महत्वपूर्ण थीं; ज़रथुष्ट्र परंपरा मौजूद थी, जबकि साम्राज्य धार्मिक रूप से विविध था।",
+es:"Entre los persas eran importantes las antiguas tradiciones iranias; existían tradiciones zoroástricas y el imperio era religiosamente diverso."
+},
+wars:{
+fa:"پیروزی‌های مهم: فتح بابل به دست کوروش؛ فتح مصر در زمان کمبوجیه؛ پیروزی‌های داریوش در گسترش قلمرو.",
+en:"Notable victories: Cyrus's conquest of Babylon; Cambyses' conquest of Egypt; Darius's imperial expansion.",
+hi:"प्रमुख विजय: साइरस द्वारा बाबिल की विजय; कंबायसीज़ द्वारा मिस्र की विजय; दारायवहु का साम्राज्य विस्तार।",
+es:"Victorias destacadas: conquista de Babilonia por Ciro, conquista de Egipto por Cambises y expansión bajo Darío."
+},
+last:{
+fa:"آخرین جنگ بزرگ هخامنشیان: جنگ با اسکندر مقدونی؛ شکست‌های ایسوس و گوگمل و سقوط شاهنشاهی در ۳۳۰ ق.م.",
+en:"The final major war was against Alexander the Great; defeats at Issus and Gaugamela led to the empire's fall in 330 BCE.",
+hi:"अंतिम बड़ा युद्ध सिकंदर महान के विरुद्ध था; इस्सुस और गौगामेला की पराजयों के बाद 330 ईसा पूर्व में साम्राज्य गिर गया।",
+es:"La última gran guerra fue contra Alejandro Magno; las derrotas de Issos y Gaugamela llevaron a la caída del imperio en 330 a. C."
+}
+},
+{
+id:"greece",name:"یونان باستان",en:"Ancient Greece",hi:"प्राचीन यूनान",es:"Grecia antigua",
+start:"حدود ۸۰۰ ق.م؛ دوره آرکائیک",end:"۱۴۶ ق.م؛ فتح یونان به دست روم",
+peak:"۳۲۳ ق.م؛ فتوحات اسکندر برای امپراتوری مقدونی",
+area:"حدود ۵٫۲ میلیون کیلومتر مربع برای امپراتوری مقدونی؛ تخمینی",
+capital:"آتن، اسپارت و مراکز دیگر",
+army:"فالانژ، هوپلیت‌ها، سواره‌نظام و ناوگان",
+language:"یونانی باستان؛ الفبای یونانی",
+religion:"چندخدایی یونانی",
+king:"اسکندر مقدونی",kingEn:"Alexander the Great",img:"Alexander.jpg",
+desc:"میراث فلسفی، هنری و سیاسی یونان باستان و گسترش هلنیستی.",
+coords:[38,23],countries:["GRC","TUR","EGY","SYR","IRQ","IRN","AFG","PAK"],flag:"🇬🇷",
+facts:{
+en:["The philosophical, artistic and political legacy of ancient Greece and Hellenistic expansion.","Athens, Sparta and other centers","c. 800 BCE","146 BCE; Roman conquest of Greece","323 BCE; Alexander's empire","Phalanx, hoplites, cavalry and navy","Ancient Greek; Greek alphabet","Greek polytheism","Alexander the Great"],
+hi:["प्राचीन यूनान की दार्शनिक, कलात्मक और राजनीतिक विरासत तथा हेलेनिस्टिक विस्तार।","एथेंस, स्पार्टा और अन्य केंद्र","लगभग 800 ईसा पूर्व","146 ईसा पूर्व; रोम द्वारा विजय","323 ईसा पूर्व; सिकंदर का साम्राज्य","फैलैंक्स, होपलाइट, घुड़सवार और नौसेना","प्राचीन यूनानी; यूनानी वर्णमाला","यूनानी बहुदेववाद","सिकंदर महान"],
+es:["Legado filosófico, artístico y político de Grecia antigua y expansión helenística.","Atenas, Esparta y otros centros","c. 800 a. C.","146 a. C.; conquista romana","323 a. C.; imperio de Alejandro","Falange, hoplitas, caballería y flota","Griego antiguo; alfabeto griego","Politeísmo griego","Alejandro Magno"]
+},
+inventions:{
+fa:["هندسه و ریاضیات کلاسیک","پزشکی بقراطی","مکانیک و ابزارهای مهندسی","فلسفه و منطق","معماری ستون‌دار","سازوکار نجومی آنتیکیترا"],
+en:["Classical geometry and mathematics","Hippocratic medicine","Mechanics and engineering devices","Philosophy and formal logic","Classical column architecture","Antikythera astronomical mechanism"],
+hi:["शास्त्रीय ज्यामिति और गणित","हिप्पोक्रेटिक चिकित्सा","यांत्रिकी और इंजीनियरिंग उपकरण","दर्शन और तर्कशास्त्र","स्तंभ आधारित वास्तुकला","एंटीकाइथेरा खगोलीय यंत्र"],
+es:["Geometría y matemáticas clásicas","Medicina hipocrática","Mecánica e instrumentos de ingeniería","Filosofía y lógica formal","Arquitectura clásica de columnas","Mecanismo astronómico de Anticitera"]
+},
+religion:{
+fa:"دین غالب: چندخدایی یونانی؛ زئوس، آتنا، آپولون و دیگر خدایان؛ بعدها گسترش مسیحیت در دوره روم شرقی.",
+en:"Main religion: Greek polytheism, including Zeus, Athena and Apollo; Christianity spread later in the eastern Roman era.",
+hi:"प्रमुख धर्म: यूनानी बहुदेववाद; ज़्यूस, एथेना और अपोलो; बाद में पूर्वी रोमन काल में ईसाई धर्म फैला।",
+es:"Religión predominante: politeísmo griego, con Zeus, Atenea y Apolo; el cristianismo se difundió más tarde en la época romana oriental."
+},
+wars:{
+fa:"پیروزی‌های مهم: ماراتون، سالامیس و پلاته در جنگ‌های ایران و یونان؛ فتوحات اسکندر در برابر شاهنشاهی هخامنشی.",
+en:"Notable victories: Marathon, Salamis and Plataea in the Greco-Persian Wars; Alexander's victories over the Achaemenids.",
+hi:"प्रमुख विजय: यूनानी-फ़ारसी युद्धों में मैराथन, सलामिस और प्लेटिया; आकेमेनिडों पर सिकंदर की विजय।",
+es:"Victorias destacadas: Maratón, Salamina y Platea en las guerras greco-persas; victorias de Alejandro sobre los aqueménidas."
+},
+last:{
+fa:"برای یونان باستان پایان واحدی وجود ندارد؛ پایان استقلال دولت‌شهرهای یونان با شکست اتحادیه آخایی از روم در ۱۴۶ ق.م رقم خورد.",
+en:"Ancient Greece had no single final war. Greek political independence ended after Rome defeated the Achaean League in 146 BCE.",
+hi:"प्राचीन यूनान का कोई एक अंतिम युद्ध नहीं था। 146 ईसा पूर्व में रोम द्वारा आकेयन लीग की हार के बाद यूनानी स्वतंत्रता समाप्त हुई।",
+es:"La Grecia antigua no tuvo una única guerra final. La independencia política griega terminó tras la derrota de la Liga Aquea ante Roma en 146 a. C."
+}
+},
+{
+id:"rome",name:"امپراتوری روم",en:"Roman Empire",hi:"रोमन साम्राज्य",es:"Imperio romano",
+start:"۲۷ ق.م؛ آغاز امپراتوری",end:"۴۷۶ م در غرب؛ ۱۴۵۳ م در شرق",
+peak:"حدود ۱۱۷ م؛ دوره تراژان",
+area:"حدود ۵ میلیون کیلومتر مربع در اوج؛ تخمینی",
+capital:"رم؛ سپس قسطنطنیه در امپراتوری شرقی",
+army:"لژیون‌های حرفه‌ای، مهندسی نظامی و ناوگان",
+language:"لاتین و یونانی؛ الفبای لاتین و یونانی",
+religion:"چندخدایی رومی؛ سپس مسیحیت",
+king:"آگوستوس",kingEn:"Augustus",img:"agustus.jpg",
+desc:"جمهوری و امپراتوری بزرگ مدیترانه‌ای با میراث حقوقی و مهندسی.",
+coords:[42,12],countries:["ITA","ESP","PRT","FRA","GBR","DEU","GRC","TUR","EGY","TUN","DZA","MAR","SYR","JOR","ISR","LBN","IRQ","CHE","AUT","HRV","SRB","BGR","ROU"],flag:"🇮🇹",
+facts:{
+en:["A major Mediterranean empire with a lasting legacy in law and engineering.","Rome; later Constantinople in the eastern empire","27 BCE; start of the empire","476 CE in the West; 1453 CE in the East","c. 117 CE; reign of Trajan","Professional legions, military engineering and navy","Latin and Greek; Latin and Greek alphabets","Roman polytheism, later Christianity","Augustus"],
+hi:["कानून और अभियांत्रिकी की स्थायी विरासत वाला विशाल भूमध्यसागरीय साम्राज्य।","रोम; बाद में पूर्वी साम्राज्य में कॉन्स्टेंटिनोपल","27 ईसा पूर्व; साम्राज्य की शुरुआत","पश्चिम में 476 ईस्वी; पूर्व में 1453 ईस्वी","लगभग 117 ईस्वी; ट्राजन का शासन","पेशेवर सेना, सैन्य अभियांत्रिकी और नौसेना","लैटिन और यूनानी भाषाएँ","रोमन बहुदेववाद, बाद में ईसाई धर्म","ऑगस्टस"],
+es:["Gran imperio mediterráneo con un legado duradero en derecho e ingeniería.","Roma; después Constantinopla en el imperio oriental","27 a. C.; inicio del imperio","476 d. C. en Occidente; 1453 en Oriente","c. 117 d. C.; Trajano","Legiones profesionales, ingeniería militar y marina","Latín y griego; alfabetos latino y griego","Politeísmo romano y después cristianismo","Augusto"]
+},
+inventions:{
+fa:["بتن رومی","جاده‌سازی گسترده","قنات و انتقال آب","گرمابه و گرمایش زیرزمینی","پل و طاق","حقوق مدون و مدیریت شهری"],
+en:["Roman concrete","Extensive road networks","Aqueducts and water supply","Public baths and underfloor heating","Bridges and arches","Codified law and urban administration"],
+hi:["रोमन कंक्रीट","विस्तृत सड़क नेटवर्क","जलसेतु और जल आपूर्ति","सार्वजनिक स्नानागार और भूमिगत गर्मी","पुल और मेहराब","संहिताबद्ध कानून और नगर प्रशासन"],
+es:["Hormigón romano","Amplias redes de carreteras","Acueductos y suministro de agua","Baños públicos y calefacción bajo el suelo","Puentes y arcos","Derecho codificado y administración urbana"]
+},
+religion:{
+fa:"ابتدا چندخدایی رومی؛ از سده چهارم میلادی مسیحیت به دین رسمی امپراتوری تبدیل شد.",
+en:"Initially Roman polytheism; Christianity became the empire's official religion in the fourth century CE.",
+hi:"पहले रोमन बहुदेववाद; चौथी शताब्दी ईस्वी में ईसाई धर्म साम्राज्य का आधिकारिक धर्म बना।",
+es:"Al principio politeísmo romano; el cristianismo se convirtió en religión oficial del imperio en el siglo IV."
+},
+wars:{
+fa:"پیروزی‌های مهم: جنگ‌های پونیک و شکست کارتاژ؛ فتح گل به دست ژولیوس سزار؛ گسترش قلمرو در زمان تراژان.",
+en:"Notable victories: Punic Wars and defeat of Carthage; Caesar's conquest of Gaul; expansion under Trajan.",
+hi:"प्रमुख विजय: प्यूनिक युद्धों में कार्थेज की हार; सीज़र द्वारा गॉल की विजय; ट्राजन के समय विस्तार।",
+es:"Victorias destacadas: guerras púnicas y derrota de Cartago; conquista de la Galia por César; expansión bajo Trajano."
+},
+last:{
+fa:"امپراتوری غربی در ۴۷۶ م پس از فروپاشی قدرت مرکزی پایان یافت؛ امپراتوری شرقی در ۱۴۵۳ م با فتح قسطنطنیه به دست عثمانیان سقوط کرد.",
+en:"The Western Empire ended in 476 CE; the Eastern Roman Empire fell when Constantinople was captured by the Ottomans in 1453.",
+hi:"पश्चिमी साम्राज्य 476 ईस्वी में समाप्त हुआ; पूर्वी रोमन साम्राज्य 1453 में ओटोमनों द्वारा कॉन्स्टेंटिनोपल पर कब्ज़े के बाद गिरा।",
+es:"El Imperio occidental terminó en 476; el oriental cayó cuando los otomanos tomaron Constantinopla en 1453."
+}
+},
+{
+id:"arabia",name:"عربستان تاریخی",en:"Historical Arabia",hi:"ऐतिहासिक अरब",es:"Arabia histórica",
+start:"دوران باستان؛ دولت‌های گوناگون",end:"دوره‌های گوناگون؛ نه یک دولت واحد",
+peak:"قلمرو واحدی برای کل تاریخ عربستان قابل تعیین نیست",
+area:"عدد واحدی ندارد؛ شامل پادشاهی‌ها و جوامع مستقل بود",
+capital:"پترا، مکه، یثرب و مراکز گوناگون",
+army:"نیروهای قبیله‌ای، سواره‌نظام و سپاهیان دولت‌های منطقه",
+language:"زبان‌های عربی باستان؛ خطوط صفایی، ثمودی و عربی",
+religion:"باورهای محلی چندخدایی؛ سپس اسلام",
+king:"عبدالملک بن مروان (برای خلافت اموی)",kingEn:"Abd al-Malik ibn Marwan",img:"benmarwan.jpg",
+desc:"شبه‌جزیره عربستان میزبان دولت‌ها و فرهنگ‌های گوناگون بود؛ یک امپراتوری واحد محسوب نمی‌شود.",
+coords:[23,45],countries:["SAU","YEM","OMN","ARE","QAT","KWT","BHR"],flag:"🇸🇦",
+facts:{
+en:["The Arabian Peninsula hosted many kingdoms and cultures, not one unified empire.","Petra, Mecca, Yathrib and regional centers","Ancient periods","Many periods; no single end date","No single peak for all Arabia","Tribal forces, cavalry and regional armies","Ancient Arabic languages and early scripts","Local polytheisms, later Islam","Abd al-Malik ibn Marwan (Umayyad caliph)"],
+hi:["अरब प्रायद्वीप में अनेक राज्य और संस्कृतियाँ थीं; यह एक संयुक्त साम्राज्य नहीं था।","पेत्रा, मक्का, यसरिब और क्षेत्रीय केंद्र","प्राचीन काल","अनेक काल; कोई एक अंतिम तिथि नहीं","पूरे अरब के लिए एक शिखर नहीं","कबीलाई सेनाएँ, घुड़सवार और क्षेत्रीय सेनाएँ","प्राचीन अरबी भाषाएँ और प्रारंभिक लिपियाँ","स्थानीय बहुदेववाद, बाद में इस्लाम","अब्द अल-मलिक इब्न मरवान"],
+es:["La península arábiga albergó numerosos reinos y culturas; no fue un único imperio unido.","Petra, La Meca, Yathrib y centros regionales","Antigüedad","Varios períodos; sin fecha final única","No existe un único apogeo para toda Arabia","Fuerzas tribales, caballería y ejércitos regionales","Lenguas árabes antiguas y escrituras tempranas","Politeísmos locales y después islam","Abd al-Malik ibn Marwan"]
+},
+inventions:{
+fa:["گسترش خط و خوشنویسی عربی","پیشرفت ناوبری و ستاره‌شناسی","ریاضیات و جبر در تمدن اسلامی","پزشکی و داروسازی","ابزارهای رصد نجومی","جغرافیا و نقشه‌نگاری"],
+en:["Development of Arabic scripts and calligraphy","Navigation and astronomy","Mathematics and algebra in Islamic civilization","Medicine and pharmacy","Astronomical instruments","Geography and cartography"],
+hi:["अरबी लिपि और सुलेख का विकास","नौवहन और खगोल विज्ञान","इस्लामी सभ्यता में गणित और बीजगणित","चिकित्सा और औषधि विज्ञान","खगोलीय उपकरण","भूगोल और मानचित्रण"],
+es:["Desarrollo de la escritura y caligrafía árabes","Navegación y astronomía","Matemáticas y álgebra en la civilización islámica","Medicina y farmacia","Instrumentos astronómicos","Geografía y cartografía"]
+},
+religion:{
+fa:"در شبه‌جزیره پیش از اسلام باورهای چندخدایی و یکتاپرستی گوناگون وجود داشت؛ پس از ظهور اسلام، اسلام دین غالب بخش بزرگی از منطقه شد.",
+en:"Before Islam, the peninsula had varied polytheistic and monotheistic beliefs; Islam later became dominant across much of the region.",
+hi:"इस्लाम से पहले प्रायद्वीप में विविध बहुदेववादी और एकेश्वरवादी मान्यताएँ थीं; बाद में इस्लाम क्षेत्र के बड़े भाग में प्रमुख हुआ।",
+es:"Antes del islam existían creencias politeístas y monoteístas diversas; después el islam predominó en gran parte de la región."
+},
+wars:{
+fa:"پیروزی‌های مهم: فتوحات صدر اسلام در شام، عراق، مصر و ایران؛ گسترش خلافت اموی در دوره‌های بعد.",
+en:"Notable victories: early Islamic conquests in the Levant, Iraq, Egypt and Persia; later Umayyad expansion.",
+hi:"प्रमुख विजय: प्रारंभिक इस्लामी विजयें शाम, इराक, मिस्र और फ़ारस में; बाद में उमय्यद विस्तार।",
+es:"Victorias destacadas: conquistas islámicas tempranas en el Levante, Irak, Egipto y Persia; expansión omeya posterior."
+},
+last:{
+fa:"برای کل عربستان جنگ پایانی واحدی وجود ندارد؛ برای خلافت اموی، جنگ زاب در ۷۵۰ م از نبردهای پایانی و سرنوشت‌ساز بود.",
+en:"There was no final war for all Arabia. For the Umayyad Caliphate, the Battle of the Zab in 750 CE was a decisive final conflict.",
+hi:"पूरे अरब का कोई एक अंतिम युद्ध नहीं था। उमय्यद खिलाफ़त के लिए 750 ईस्वी का ज़ाब युद्ध निर्णायक अंतिम संघर्ष था।",
+es:"No hubo una guerra final para toda Arabia. Para el califato omeya, la batalla del Zab en 750 fue un conflicto final decisivo."
+}
+},
+{
+id:"france",name:"فرانسه تاریخی",en:"Historical France",hi:"ऐतिहासिक फ्रांस",es:"Francia histórica",
+start:"۸۴۳ م؛ فرانکیا غربی",end:"ادامه دارد؛ حکومت‌های گوناگون",
+peak:"حدود ۱۹۲۰؛ اوج امپراتوری استعماری دوم فرانسه",
+area:"حدود ۱۱٫۵ میلیون کیلومتر مربع برای امپراتوری استعماری دوم؛ تخمینی",
+capital:"پاریس",army:"ارتش سلطنتی و امپراتوری، نیروی دریایی و نیروهای استعماری",
+language:"فرانسوی؛ الفبای لاتین",religion:"کاتولیک تاریخی؛ سپس تنوع دینی",
+king:"ناپلئون بناپارت",kingEn:"Napoleon Bonaparte",img:"Napoleon.jpg",
+desc:"از پادشاهی فرانسه تا امپراتوری ناپلئون و امپراتوری استعماری.",
+coords:[46,2],countries:["FRA","DZA","MAR","TUN","SEN","MLI","NER","TCD","CIV","BEN","BFA","GAB","COG","VNM","KHM","LAO"],flag:"🇫🇷",
+facts:{
+en:["From the Kingdom of France to Napoleon's empire and the colonial empire.","Paris","843 CE; West Francia","Modern France continues","Around 1920; colonial empire","Royal and imperial armies, navy and colonial troops","French; Latin alphabet","Historically Catholic; later religious diversity","Napoleon Bonaparte"],
+hi:["फ़्रांस के राज्य से नेपोलियन के साम्राज्य और औपनिवेशिक साम्राज्य तक।","पेरिस","843 ईस्वी; पश्चिमी फ्रांसिया","आधुनिक फ्रांस आज भी मौजूद है","लगभग 1920; औपनिवेशिक साम्राज्य","शाही और साम्राज्यिक सेनाएँ, नौसेना और औपनिवेशिक सैनिक","फ़्रांसीसी; लैटिन लिपि","ऐतिहासिक रूप से कैथोलिक; बाद में धार्मिक विविधता","नेपोलियन बोनापार्ट"],
+es:["Desde el reino de Francia hasta el imperio de Napoleón y el imperio colonial.","París","843 d. C.; Francia Occidental","La Francia moderna continúa","c. 1920; imperio colonial","Ejércitos reales e imperiales, marina y tropas coloniales","Francés; alfabeto latino","Históricamente católica; después diversidad religiosa","Napoleón Bonaparte"]
+},
+inventions:{
+fa:["سیستم متریک","پیشرفت ریاضی و فیزیک","عکاسی اولیه","دستاوردهای شیمی","مهندسی و معماری","فناوری‌های صنعتی"],
+en:["Metric system","Advances in mathematics and physics","Early photography","Chemical discoveries","Engineering and architecture","Industrial technologies"],
+hi:["मीट्रिक प्रणाली","गणित और भौतिकी में प्रगति","प्रारंभिक फ़ोटोग्राफ़ी","रसायन विज्ञान की खोजें","अभियांत्रिकी और वास्तुकला","औद्योगिक तकनीकें"],
+es:["Sistema métrico","Avances en matemáticas y física","Fotografía temprana","Descubrimientos químicos","Ingeniería y arquitectura","Tecnologías industriales"]
+},
+religion:{
+fa:"دین غالب تاریخی: کاتولیک مسیحی؛ در فرانسه معاصر جامعه‌ای سکولار و متنوع از نظر دینی وجود دارد.",
+en:"Historically predominant religion: Roman Catholic Christianity; modern France is secular and religiously diverse.",
+hi:"ऐतिहासिक प्रमुख धर्म: रोमन कैथोलिक ईसाई धर्म; आधुनिक फ्रांस धर्मनिरपेक्ष और धार्मिक रूप से विविध है।",
+es:"Religión históricamente predominante: cristianismo católico romano; la Francia moderna es secular y diversa."
+},
+wars:{
+fa:"پیروزی‌های مهم: جنگ‌های ناپلئونی در اوج قدرت فرانسه؛ پیروزی در جنگ جهانی اول همراه متفقین.",
+en:"Notable victories: major Napoleonic victories at the height of French power; victory with the Allies in World War I.",
+hi:"प्रमुख विजय: फ़्रांस की शक्ति के चरम पर नेपोलियन की विजयें; प्रथम विश्व युद्ध में मित्र राष्ट्रों के साथ जीत।",
+es:"Victorias destacadas: victorias napoleónicas durante el apogeo francés y victoria junto a los Aliados en la Primera Guerra Mundial."
+},
+last:{
+fa:"برای فرانسه معاصر جنگ پایانی واحدی وجود ندارد؛ از آخرین جنگ‌های بزرگ شناخته‌شده، جنگ افغانستان (۲۰۰۱–۲۰۲۱) و عملیات‌های نظامی پس از آن هستند.",
+en:"Modern France has no single final war; one major recent conflict was the Afghanistan War (2001–2021), alongside later military operations.",
+hi:"आधुनिक फ्रांस का कोई एक अंतिम युद्ध नहीं है; हाल के बड़े संघर्षों में अफ़ग़ानिस्तान युद्ध (2001–2021) और बाद के सैन्य अभियान शामिल हैं।",
+es:"La Francia moderna no tiene una única guerra final; un conflicto reciente importante fue la guerra de Afganistán (2001–2021), además de operaciones posteriores."
+}
+},
+{
+id:"ottoman",name:"امپراتوری عثمانی",en:"Ottoman Empire",hi:"उस्मानी साम्राज्य",es:"Imperio otomano",
+start:"حدود ۱۲۹۹ م",end:"۱۹۲۲ م؛ پایان سلطنت",
+peak:"حدود ۱۶۸۳ م؛ اوج گستره سرزمینی",
+area:"حدود ۵٫۲ میلیون کیلومتر مربع در اوج؛ برآورد",
+capital:"بورسا، ادرنه و استانبول",
+army:"ینی‌چری، سواره‌نظام، توپخانه و ناوگان دریایی",
+language:"ترکی عثمانی؛ خط عربی",religion:"اسلام سنی؛ جوامع دینی گوناگون",
+king:"سلیمان قانونی",kingEn:"Suleiman the Magnificent",img:"soleiman.jpg",
+desc:"امپراتوری گسترده در جنوب‌شرقی اروپا، غرب آسیا و شمال آفریقا.",
+coords:[40,29],countries:["TUR","GRC","BGR","SRB","BIH","HRV","HUN","ROU","IRQ","SYR","LBN","ISR","JOR","EGY","LBY","TUN","DZA","SAU","YEM"],flag:"🇹🇷",
+facts:{
+en:["A vast empire in southeastern Europe, western Asia and North Africa.","Bursa, Edirne and Istanbul","c. 1299 CE","1922; end of the sultanate","c. 1683; territorial high point","Janissaries, cavalry, artillery and navy","Ottoman Turkish; Arabic script","Sunni Islam; diverse religious communities","Suleiman the Magnificent"],
+hi:["दक्षिण-पूर्वी यूरोप, पश्चिमी एशिया और उत्तरी अफ्रीका का विशाल साम्राज्य।","बुर्सा, एडिर्ने और इस्तांबुल","लगभग 1299 ईस्वी","1922; सल्तनत का अंत","लगभग 1683; क्षेत्रीय विस्तार का चरम","जनिसरी, घुड़सवार, तोपखाना और नौसेना","उस्मानी तुर्की; अरबी लिपि","सुन्नी इस्लाम; विविध धार्मिक समुदाय","सुलेमान महान"],
+es:["Vasto imperio en el sureste de Europa, Asia occidental y norte de África.","Bursa, Edirne y Estambul","c. 1299 d. C.","1922; fin del sultanato","c. 1683; apogeo territorial","Jenízaros, caballería, artillería y marina","Turco otomano; escritura árabe","Islam suní; comunidades religiosas diversas","Solimán el Magnífico"]
+},
+inventions:{
+fa:["معماری گنبدی و مسجدسازی","پیشرفت مهندسی توپخانه","نقشه‌نگاری و دریانوردی","ساعت‌سازی و ابزار علمی","کتاب‌آرایی و چاپ","بیمارستان‌ها و مراکز آموزشی"],
+en:["Dome and mosque architecture","Advances in artillery engineering","Cartography and navigation","Clockmaking and scientific instruments","Book arts and printing","Hospitals and educational institutions"],
+hi:["गुंबद और मस्जिद वास्तुकला","तोपखाना अभियांत्रिकी","मानचित्रण और नौवहन","घड़ी निर्माण और वैज्ञानिक उपकरण","पुस्तक कला और मुद्रण","अस्पताल और शिक्षण संस्थान"],
+es:["Arquitectura de cúpulas y mezquitas","Ingeniería de artillería","Cartografía y navegación","Relojería e instrumentos científicos","Arte del libro e imprenta","Hospitales e instituciones educativas"]
+},
+religion:{
+fa:"دین غالب: اسلام سنی؛ در قلمرو عثمانی مسیحیان ارتدوکس، ارمنی، یهودیان و دیگر جوامع نیز زندگی می‌کردند.",
+en:"Main religion: Sunni Islam; Orthodox Christians, Armenians, Jews and other communities also lived in the empire.",
+hi:"प्रमुख धर्म: सुन्नी इस्लाम; साम्राज्य में रूढ़िवादी ईसाई, अर्मेनियाई, यहूदी और अन्य समुदाय भी रहते थे।",
+es:"Religión predominante: islam suní; también vivían comunidades ortodoxas, armenias, judías y otras."
+},
+wars:{
+fa:"پیروزی‌های مهم: فتح قسطنطنیه در ۱۴۵۳؛ نبرد موهاچ در ۱۵۲۶؛ پیروزی‌های دریایی و زمینی در دوره گسترش عثمانی.",
+en:"Notable victories: conquest of Constantinople in 1453; Battle of Mohács in 1526; major land and naval victories.",
+hi:"प्रमुख विजय: 1453 में कॉन्स्टेंटिनोपल की विजय; 1526 का मोहाच युद्ध; प्रमुख थल और नौसैनिक विजय।",
+es:"Victorias destacadas: conquista de Constantinopla en 1453, batalla de Mohács en 1526 y victorias terrestres y navales."
+},
+last:{
+fa:"آخرین جنگ بزرگ امپراتوری عثمانی: جنگ استقلال ترکیه در ۱۹۱۹ تا ۱۹۲۲؛ پس از آن سلطنت عثمانی پایان یافت.",
+en:"The Ottoman Empire's final major conflict was the Turkish War of Independence (1919–1922), after which the sultanate ended.",
+hi:"उस्मानी साम्राज्य का अंतिम बड़ा संघर्ष तुर्की का स्वतंत्रता युद्ध (1919–1922) था; इसके बाद सल्तनत समाप्त हुई।",
+es:"El último gran conflicto del Imperio otomano fue la guerra de independencia turca (1919–1922), tras la cual terminó el sultanato."
+}
+},
+{
+id:"spain",name:"امپراتوری اسپانیا",en:"Spanish Empire",hi:"स्पेनी साम्राज्य",es:"Imperio español",
+start:"۱۴۹۲ م؛ آغاز گسترش فرادریایی",end:"قرن بیستم؛ پایان تدریجی استعمار",
+peak:"حدود ۱۸۱۰ م",area:"حدود ۱۳٫۷ میلیون کیلومتر مربع در اوج؛ تخمینی",
+capital:"مادرید",army:"ناوگان اقیانوسی، پیاده‌نظام و نیروهای استعماری",
+language:"اسپانیایی؛ الفبای لاتین",religion:"کاتولیک",
+king:"فیلیپ دوم",kingEn:"Philip II",img:"Philippe.jpg",
+desc:"امپراتوری فرادریایی در قاره آمریکا، اروپا، آسیا و اقیانوسیه.",
+coords:[20,-70],countries:["ESP","MEX","GTM","CUB","COL","VEN","PER","BOL","CHL","ARG","PHL","GNQ"],flag:"🇪🇸",
+facts:{
+en:["An overseas empire spanning the Americas, Europe, Asia and Oceania.","Madrid","1492 CE; overseas expansion","Gradual end of colonial empire in the twentieth century","c. 1810 CE","Ocean-going navy, infantry and colonial forces","Spanish; Latin alphabet","Roman Catholicism","Philip II"],
+hi:["अमेरिका, यूरोप, एशिया और ओशिनिया में फैला समुद्रपारीय साम्राज्य।","मैड्रिड","1492 ईस्वी; समुद्रपारीय विस्तार","बीसवीं सदी में औपनिवेशिक साम्राज्य का क्रमिक अंत","लगभग 1810 ईस्वी","महासागरीय नौसेना, पैदल सेना और औपनिवेशिक बल","स्पेनी; लैटिन लिपि","रोमन कैथोलिक धर्म","फ़िलिप द्वितीय"],
+es:["Imperio ultramarino extendido por América, Europa, Asia y Oceanía.","Madrid","1492 d. C.; expansión ultramarina","Fin gradual del imperio colonial durante el siglo XX","c. 1810 d. C.","Flota oceánica, infantería y fuerzas coloniales","Español; alfabeto latino","Catolicismo romano","Felipe II"]
+},
+inventions:{
+fa:["پیشرفت نقشه‌نگاری دریایی","ابزارهای ناوبری اقیانوسی","کشتی‌های اقیانوس‌پیما","گسترش دانش جغرافیا","مراکز علمی و نجومی","تبادل محصولات میان قاره‌ها"],
+en:["Advances in nautical cartography","Ocean navigation instruments","Ocean-going shipbuilding","Geographical knowledge","Scientific and astronomical centers","Intercontinental exchange of crops and goods"],
+hi:["समुद्री मानचित्रण में प्रगति","महासागरीय नौवहन उपकरण","महासागरीय जहाज़ निर्माण","भौगोलिक ज्ञान","वैज्ञानिक और खगोलीय केंद्र","महाद्वीपों के बीच फसलों और वस्तुओं का आदान-प्रदान"],
+es:["Avances en cartografía náutica","Instrumentos de navegación oceánica","Construcción de barcos oceánicos","Conocimiento geográfico","Centros científicos y astronómicos","Intercambio intercontinental de cultivos y bienes"]
+},
+religion:{
+fa:"دین غالب: کاتولیک رومی؛ مذهب رسمی و پشتیبانی‌شدهٔ سلطنت اسپانیا در دوره امپراتوری.",
+en:"Main religion: Roman Catholicism, strongly supported by the Spanish monarchy.",
+hi:"प्रमुख धर्म: रोमन कैथोलिक धर्म, जिसे स्पेनी राजसत्ता का समर्थन प्राप्त था।",
+es:"Religión predominante: catolicismo romano, respaldado por la monarquía española."
+},
+wars:{
+fa:"پیروزی‌های مهم: فتح گرانادا در ۱۴۹۲؛ پیروزی در نبرد پاویا در ۱۵۲۵؛ پیروزی‌های دریایی و استعماری در قرن شانزدهم.",
+en:"Notable victories: conquest of Granada in 1492; victory at Pavia in 1525; major sixteenth-century naval and colonial campaigns.",
+hi:"प्रमुख विजय: 1492 में ग्रानाडा की विजय; 1525 में पाविया की जीत; सोलहवीं सदी के नौसैनिक और औपनिवेशिक अभियान।",
+es:"Victorias destacadas: conquista de Granada en 1492, victoria de Pavía en 1525 y campañas navales y coloniales del siglo XVI."
+},
+last:{
+fa:"برای امپراتوری اسپانیا، جنگ اسپانیا و آمریکا در ۱۸۹۸ از آخرین شکست‌های مهم امپراتوری بود؛ جنگ ریف در مراکش تا ۱۹۲۶ ادامه یافت.",
+en:"For the Spanish Empire, the Spanish-American War of 1898 was a major late imperial defeat; the Rif War in Morocco continued until 1926.",
+hi:"स्पेनी साम्राज्य के लिए 1898 का स्पेन-अमेरिका युद्ध एक प्रमुख अंतिम औपनिवेशिक हार थी; मोरक्को का रिफ युद्ध 1926 तक चला।",
+es:"Para el Imperio español, la guerra hispano-estadounidense de 1898 fue una gran derrota tardía; la guerra del Rif en Marruecos continuó hasta 1926."
+}
+},
+{
+id:"britain",name:"امپراتوری بریتانیا",en:"British Empire",hi:"ब्रिटिश साम्राज्य",es:"Imperio británico",
+start:"قرن شانزدهم",end:"قرن بیستم؛ پایان تدریجی استعمار",
+peak:"حدود ۱۹۲۰ م",
+area:"حدود ۳۵٫۵ میلیون کیلومتر مربع در اوج؛ تخمینی",
+capital:"لندن",army:"نیروی دریایی سلطنتی و ارتش امپراتوری",
+language:"انگلیسی؛ الفبای لاتین",
+religion:"مسیحیت با تنوع دینی در مستعمرات",
+king:"ملکه ویکتوریا",kingEn:"Queen Victoria",img:"victoria.jpg",
+desc:"شبکه‌ای جهانی از مستعمرات، قلمروها و سرزمین‌های تحت‌الحمایه.",
+coords:[20,20],countries:["GBR","IND","PAK","BGD","AUS","NZL","CAN","ZAF","EGY","KEN","NGA","GHA","MYS","MMR","LKA","IRL"],flag:"🇬🇧",
+facts:{
+en:["A global network of colonies, dominions and protectorates.","London","Sixteenth century","Gradual decolonization in the twentieth century","c. 1920 CE","Royal Navy and imperial army","English; Latin alphabet","Christianity, with great religious diversity across colonies","Queen Victoria"],
+hi:["उपनिवेशों, डोमिनियनों और संरक्षित क्षेत्रों का वैश्विक नेटवर्क।","लंदन","सोलहवीं शताब्दी","बीसवीं सदी में क्रमिक उपनिवेश-मुक्ति","लगभग 1920 ईस्वी","रॉयल नेवी और साम्राज्यिक सेना","अंग्रेज़ी; लैटिन लिपि","ईसाई धर्म; उपनिवेशों में व्यापक धार्मिक विविधता","महारानी विक्टोरिया"],
+es:["Red mundial de colonias, dominios y protectorados.","Londres","Siglo XVI","Descolonización gradual durante el siglo XX","c. 1920 d. C.","Marina Real y ejército imperial","Inglés; alfabeto latino","Cristianismo, con gran diversidad religiosa en las colonias","Reina Victoria"]
+},
+inventions:{
+fa:["ماشین بخار صنعتی","راه‌آهن","تلگراف الکتریکی","مهندسی مکانیک","واکسن و پیشرفت پزشکی","فناوری دریانوردی"],
+en:["Industrial steam engine","Railways","Electric telegraph","Mechanical engineering","Vaccination and medical advances","Maritime technologies"],
+hi:["औद्योगिक भाप इंजन","रेलवे","विद्युत टेलीग्राफ","यांत्रिक अभियांत्रिकी","टीकाकरण और चिकित्सा प्रगति","समुद्री तकनीक"],
+es:["Máquina de vapor industrial","Ferrocarriles","Telégrafo eléctrico","Ingeniería mecánica","Vacunación y avances médicos","Tecnologías marítimas"]
+},
+religion:{
+fa:"دین غالب در بریتانیا: مسیحیت، به‌ویژه سنت‌های انگلیکان و پروتستان؛ در امپراتوری مستعمراتی تنوع دینی بسیار زیاد بود.",
+en:"Main religion in Britain: Christianity, especially Anglican and Protestant traditions; the empire had great religious diversity.",
+hi:"ब्रिटेन में प्रमुख धर्म ईसाई धर्म, विशेषकर एंग्लिकन और प्रोटेस्टेंट परंपराएँ थीं; साम्राज्य में धार्मिक विविधता बहुत थी।",
+es:"Religión predominante en Gran Bretaña: cristianismo, especialmente anglicanismo y protestantismo; el imperio fue muy diverso."
+},
+wars:{
+fa:"پیروزی‌های مهم: شکست ناوگان اسپانیا در ۱۵۸۸؛ پیروزی در جنگ‌های ناپلئونی همراه متحدان؛ پیروزی متفقین در جنگ جهانی دوم.",
+en:"Notable victories: defeat of the Spanish Armada in 1588; victory with allies in the Napoleonic Wars; Allied victory in World War II.",
+hi:"प्रमुख विजय: 1588 में स्पेनी आर्माडा की हार; नेपोलियन युद्धों में सहयोगियों के साथ जीत; द्वितीय विश्व युद्ध में मित्र राष्ट्रों की जीत।",
+es:"Victorias destacadas: derrota de la Armada española en 1588; victoria junto a sus aliados en las guerras napoleónicas y en la Segunda Guerra Mundial."
+},
+last:{
+fa:"بریتانیا در جنگ‌های مختلف معاصر مشارکت داشته است؛ از آخرین جنگ‌های بزرگ آن جنگ افغانستان (۲۰۰۱–۲۰۲۱) و جنگ عراق (۲۰۰۳–۲۰۱۱) هستند.",
+en:"Britain has taken part in several modern conflicts; major recent wars include Afghanistan (2001–2021) and Iraq (2003–2011).",
+hi:"ब्रिटेन ने कई आधुनिक संघर्षों में भाग लिया; हाल के बड़े युद्धों में अफ़ग़ानिस्तान (2001–2021) और इराक (2003–2011) शामिल हैं।",
+es:"El Reino Unido participó en varios conflictos modernos; entre las guerras recientes importantes están Afganistán (2001–2021) e Irak (2003–2011)."
+}
+},
+{
+id:"germany",name:"آلمان تاریخی",en:"Historical Germany",hi:"ऐतिहासिक जर्मनी",es:"Alemania histórica",
+start:"۱۸۷۱ م؛ اتحاد آلمان",end:"۱۹۴۵ م؛ پایان آلمان نازی",
+peak:"۱۹۱۴ م برای امپراتوری آلمان",
+area:"حدود ۳٫۵ میلیون کیلومتر مربع برای امپراتوری آلمان در ۱۹۱۴ با مستعمرات؛ تخمینی",
+capital:"برلین",army:"ارتش پروس و سپس ارتش آلمان؛ نیروی دریایی",
+language:"آلمانی؛ الفبای لاتین",religion:"پروتستان و کاتولیک",
+king:"فردریک کبیر (پادشاه پروس؛ پیش از اتحاد آلمان)",kingEn:"Frederick the Great",img:"ferdrick.jpg",
+desc:"از پروس تا اتحاد آلمان و تحولات سیاسی و نظامی قرن بیستم.",
+coords:[51,10],countries:["DEU","POL","FRA","BEL","NLD","DNK","CZE","AUT","LTU","TZA","CMR","NAM","TGO"],flag:"🇩🇪",
+facts:{
+en:["From Prussia to German unification and the political and military changes of the twentieth century.","Berlin","1871; German unification","1945; end of Nazi Germany","1914; German Empire","Prussian army, later German army and navy","German; Latin alphabet","Protestantism and Catholicism","Frederick the Great (King of Prussia, before unification)"],
+hi:["प्रशा से जर्मन एकीकरण और बीसवीं सदी के राजनीतिक तथा सैन्य बदलावों तक।","बर्लिन","1871; जर्मनी का एकीकरण","1945; नाज़ी जर्मनी का अंत","1914; जर्मन साम्राज्य","प्रशियाई सेना, बाद में जर्मन सेना और नौसेना","जर्मन; लैटिन लिपि","प्रोटेस्टेंट और कैथोलिक धर्म","फ़्रेडरिक महान (एकीकरण से पहले प्रशा के राजा)"],
+es:["Desde Prusia hasta la unificación alemana y los cambios políticos y militares del siglo XX.","Berlín","1871; unificación alemana","1945; fin de la Alemania nazi","1914; Imperio alemán","Ejército prusiano, luego ejército y marina alemanes","Alemán; alfabeto latino","Protestantismo y catolicismo","Federico el Grande (rey de Prusia, antes de la unificación)"]
+},
+inventions:{
+fa:["چاپ حروف متحرک گوتنبرگ","موتور بنزینی چهارزمانه","خودروهای اولیه","پیشرفت شیمی صنعتی","فیزیک مدرن","مهندسی برق"],
+en:["Gutenberg's movable-type printing press","Four-stroke petrol engine","Early automobiles","Industrial chemistry","Modern physics","Electrical engineering"],
+hi:["गुटेनबर्ग का चल अक्षर मुद्रण यंत्र","चार-स्ट्रोक पेट्रोल इंजन","प्रारंभिक मोटर कारें","औद्योगिक रसायन विज्ञान","आधुनिक भौतिकी","विद्युत अभियांत्रिकी"],
+es:["Imprenta de tipos móviles de Gutenberg","Motor de gasolina de cuatro tiempos","Primeros automóviles","Química industrial","Física moderna","Ingeniería eléctrica"]
+},
+religion:{
+fa:"در آلمان تاریخی، پروتستانتیسم به‌ویژه در شمال و کاتولیک در جنوب و غرب نفوذ زیادی داشت؛ امروز جامعه دینی متنوع است.",
+en:"Historically, Protestantism was influential in the north and Catholicism in the south and west; modern Germany is religiously diverse.",
+hi:"ऐतिहासिक रूप से उत्तर में प्रोटेस्टेंट और दक्षिण तथा पश्चिम में कैथोलिक प्रभावशाली थे; आधुनिक जर्मनी धार्मिक रूप से विविध है।",
+es:"Históricamente, el protestantismo tuvo gran influencia en el norte y el catolicismo en el sur y oeste; la Alemania actual es diversa."
+},
+wars:{
+fa:"پیروزی‌های مهم: جنگ فرانسه و پروس در ۱۸۷۰–۱۸۷۱؛ پیروزی‌های آغازین آلمان در جنگ جهانی دوم، پیش از شکست نهایی.",
+en:"Notable victories: Franco-Prussian War (1870–1871); early German victories in World War II before final defeat.",
+hi:"प्रमुख विजय: 1870–1871 का फ़्रांको-प्रशियाई युद्ध; अंतिम हार से पहले द्वितीय विश्व युद्ध की शुरुआती जर्मन जीतें।",
+es:"Victorias destacadas: guerra franco-prusiana (1870–1871) y victorias alemanas iniciales en la Segunda Guerra Mundial antes de la derrota final."
+},
+last:{
+fa:"آخرین جنگ بزرگ آلمان نازی: جنگ جهانی دوم که در اروپا در مه ۱۹۴۵ با تسلیم آلمان پایان یافت.",
+en:"The final major war of Nazi Germany was World War II, ending in Europe with Germany's surrender in May 1945.",
+hi:"नाज़ी जर्मनी का अंतिम बड़ा युद्ध द्वितीय विश्व युद्ध था, जो मई 1945 में जर्मनी के आत्मसमर्पण के साथ यूरोप में समाप्त हुआ।",
+es:"La última gran guerra de la Alemania nazi fue la Segunda Guerra Mundial, que terminó en Europa con la rendición alemana en mayo de 1945."
+}
+}
+];
+
+const fieldKeys=["capital","start","end","peak","area","army","language","religion","king"];
+const fieldLabels={
+fa:["پایتخت / مراکز حکومتی","آغاز","پایان","دوره اوج","بیشترین وسعت تاریخی","ارتش و قدرت نظامی","زبان و خط","دین و فرهنگ","فرمانروای برجسته"],
+en:["Capital / centers","Beginning","End","Peak period","Maximum historical area","Army and military","Language and script","Religion and culture","Notable ruler"],
+hi:["राजधानी / केंद्र","आरंभ","अंत","चरम काल","अधिकतम ऐतिहासिक क्षेत्र","सेना और सैन्य शक्ति","भाषा और लिपि","धर्म और संस्कृति","प्रमुख शासक"],
+es:["Capital / centros","Comienzo","Fin","Apogeo","Máxima extensión histórica","Ejército y poder militar","Idioma y escritura","Religión y cultura","Gobernante destacado"]
+};
+
+const ui={
+fa:{
+hero:"سفری به شکوه تمدن‌ها و امپراتوری‌های تاریخ",
+heroBottom:"برای کشف تاریخ به پایین بروید ↓",
+intro:"در این دانشنامه با تمدن‌هایی آشنا می‌شویم که مسیر تاریخ بشر را تغییر دادند؛ از نخستین شهرها تا امپراتوری‌های بزرگ.",
+navCivilizations:"تمدن‌ها",navMap:"نقشه جهان",navCompare:"مقایسه",navWar:"نبرد تمدن‌ها",navWeather:"آب‌وهوا",
+civilizationsTitle:"تمدن‌های تاریخی — از کهن‌ترین به جدیدترین",
+mapTitle:"نقشه جهان تاریخی",mapHeading:"نقشه جهان با مرز کشورهای امروزی",
+mapExplanation:"با انتخاب تمدن، کشورهای امروزیِ مرتبط به‌صورت تقریبی رنگی می‌شوند. این نمایش بازسازی دقیق مرزهای تاریخی نیست.",
+mapButton:"نمایش تمدن روی نقشه",compareTitle:"مقایسه تمدن‌ها",compareHeading:"دو تمدن را انتخاب و مقایسه کن",compareButton:"مقایسه تمدن‌ها",
+warTitle:"⚔️ نبرد تمدن‌ها",warHeading:"فرماندهی دو تمدن را انتخاب کن!",warExplain:"دو تمدن را انتخاب کن؛ نتیجه نبرد به‌صورت تصادفی شبیه‌سازی می‌شود.",warStart:"شروع نبرد ⚔️",
+weatherTitle:"🌍 آب‌وهوای زنده ۲۰ شهر",weatherHeading:"آب‌وهوای فعلی شهرهای جهان",weatherExplain:"دمای فعلی، دمای احساسی، رطوبت و سرعت باد؛ اطلاعات با اینترنت دریافت می‌شوند.",
+refreshWeather:"🔄 به‌روزرسانی آب‌وهوا",footerDescription:"دانشنامه تمدن‌ها و امپراتوری‌های جهان",
+flagTitle:"پرچم امروزی کشور نماینده",flagNote:"این پرچم، پرچم امروزی کشور نماینده است و لزوماً پرچم تاریخی تمدن نیست.",
+inventions:"اختراعات و دستاوردهای مهم",majorReligion:"مذهب غالب / باورهای اصلی",victories:"جنگ‌ها و پیروزی‌های مهم",lastWar:"آخرین جنگ مهم در دورهٔ مورد بررسی",
+mapLoading:"در حال بارگذاری نقشه...",mapFailed:"دادهٔ نقشه بارگذاری نشد؛ اتصال اینترنت را بررسی کن.",
+mapHint:"برای شروع یک تمدن انتخاب کن.",mapApprox:"کشورهای رنگی، تقریب امروزی از گستره‌اند نه مرز تاریخی دقیق.",
+warReady:"آماده‌ای فرمانده؟",warSame:"برای نبرد باید دو تمدن متفاوت انتخاب کنی!",warWinner:"🏆 پیروز میدان:",warLost:"در این شبیه‌سازی شکست خورد.",warWon:"در این شبیه‌سازی پیروز شد!",warAgain:"نبرد دوباره",warDisclaimer:"نتیجه تصادفی است و بازسازی تاریخی واقعی نیست.",
+weatherLoading:"در حال دریافت اطلاعات هواشناسی...",weatherError:"اطلاعات در دسترس نیست",weatherUpdated:"آخرین دریافت:",
+temp:"دما",feels:"احساس دما",humidity:"رطوبت",wind:"سرعت باد",weatherOnline:"اطلاعات زنده از Open-Meteo"
+},
+en:{
+hero:"A journey through the glory of civilizations and empires",
+heroBottom:"Scroll down to explore history ↓",
+intro:"Explore the civilizations that shaped human history, from the first cities to great empires.",
+navCivilizations:"Civilizations",navMap:"World map",navCompare:"Compare",navWar:"Civilization battle",navWeather:"Weather",
+civilizationsTitle:"Historical civilizations — oldest to newest",
+mapTitle:"Historical world map",mapHeading:"World map with modern country borders",
+mapExplanation:"Select a civilization to highlight related modern countries approximately. This is not an exact reconstruction of historical borders.",
+mapButton:"Show on map",compareTitle:"Compare civilizations",compareHeading:"Choose two civilizations to compare",compareButton:"Compare",
+warTitle:"⚔️ Civilization battle",warHeading:"Choose two civilizations to command!",warExplain:"Choose two civilizations; the battle outcome is randomly simulated.",warStart:"Start battle ⚔️",
+weatherTitle:"🌍 Live weather in 20 cities",weatherHeading:"Current weather around the world",weatherExplain:"Current temperature, feels-like temperature, humidity and wind speed. Internet connection required.",
+refreshWeather:"🔄 Refresh weather",footerDescription:"Encyclopedia of civilizations and empires",
+flagTitle:"Modern representative country flag",flagNote:"This is the modern flag of a representative country, not necessarily a historical flag.",
+inventions:"Important inventions and achievements",majorReligion:"Main religion / beliefs",victories:"Important wars and victories",lastWar:"Last major war in the period covered",
+mapLoading:"Loading map...",mapFailed:"Map data could not be loaded. Check your internet connection.",
+mapHint:"Choose a civilization to begin.",mapApprox:"Highlighted countries are approximate modern references, not exact historical borders.",
+warReady:"Ready, commander?",warSame:"Choose two different civilizations!",warWinner:"🏆 Winner:",warLost:"lost this simulated battle.",warWon:"won this simulated battle!",warAgain:"Battle again",warDisclaimer:"The result is random and is not a historical reconstruction.",
+weatherLoading:"Loading weather data...",weatherError:"Data unavailable",weatherUpdated:"Last updated:",
+temp:"Temperature",feels:"Feels like",humidity:"Humidity",wind:"Wind speed",weatherOnline:"Live data from Open-Meteo"
+},
+hi:{
+hero:"सभ्यताओं और साम्राज्यों के गौरव की ऐतिहासिक यात्रा",
+heroBottom:"इतिहास जानने के लिए नीचे जाएँ ↓",
+intro:"पहले नगरों से लेकर महान साम्राज्यों तक, मानव इतिहास को बदलने वाली सभ्यताओं की खोज करें।",
+navCivilizations:"सभ्यताएँ",navMap:"विश्व मानचित्र",navCompare:"तुलना",navWar:"सभ्यताओं का युद्ध",navWeather:"मौसम",
+civilizationsTitle:"ऐतिहासिक सभ्यताएँ — प्राचीनतम से नवीनतम",
+mapTitle:"ऐतिहासिक विश्व मानचित्र",mapHeading:"आधुनिक देशों की सीमाओं वाला विश्व मानचित्र",
+mapExplanation:"किसी सभ्यता को चुनने पर उससे जुड़े आधुनिक देशों को अनुमानित रूप से रंगा जाएगा। यह ऐतिहासिक सीमाओं का सटीक पुनर्निर्माण नहीं है।",
+mapButton:"मानचित्र पर दिखाएँ",compareTitle:"सभ्यताओं की तुलना",compareHeading:"तुलना के लिए दो सभ्यताएँ चुनें",compareButton:"तुलना करें",
+warTitle:"⚔️ सभ्यताओं का युद्ध",warHeading:"दो सभ्यताओं का चयन करें!",warExplain:"दो सभ्यताएँ चुनें; युद्ध का परिणाम यादृच्छिक रूप से बनाया जाएगा।",warStart:"युद्ध शुरू करें ⚔️",
+weatherTitle:"🌍 20 शहरों का लाइव मौसम",weatherHeading:"दुनिया के शहरों का वर्तमान मौसम",weatherExplain:"वर्तमान तापमान, महसूस होने वाला तापमान, आर्द्रता और हवा की गति। इंटरनेट आवश्यक है।",
+refreshWeather:"🔄 मौसम अपडेट करें",footerDescription:"सभ्यताओं और साम्राज्यों का विश्वकोश",
+flagTitle:"आधुनिक प्रतिनिधि देश का ध्वज",flagNote:"यह प्रतिनिधि आधुनिक देश का ध्वज है, आवश्यक नहीं कि यही ऐतिहासिक ध्वज रहा हो।",
+inventions:"महत्वपूर्ण आविष्कार और उपलब्धियाँ",majorReligion:"प्रमुख धर्म / मान्यताएँ",victories:"महत्वपूर्ण युद्ध और विजय",lastWar:"संबंधित काल का अंतिम प्रमुख युद्ध",
+mapLoading:"मानचित्र लोड हो रहा है...",mapFailed:"मानचित्र डेटा लोड नहीं हुआ। इंटरनेट जाँचें।",
+mapHint:"शुरू करने के लिए एक सभ्यता चुनें।",mapApprox:"रंगीन देश आधुनिक अनुमान हैं, ऐतिहासिक सीमाएँ नहीं।",
+warReady:"तैयार हैं, सेनापति?",warSame:"दो अलग-अलग सभ्यताएँ चुनें!",warWinner:"🏆 विजेता:",warLost:"इस काल्पनिक युद्ध में हार गया।",warWon:"इस काल्पनिक युद्ध में जीत गया!",warAgain:"फिर से युद्ध",warDisclaimer:"परिणाम यादृच्छिक है, ऐतिहासिक पुनर्निर्माण नहीं।",
+weatherLoading:"मौसम की जानकारी प्राप्त हो रही है...",weatherError:"जानकारी उपलब्ध नहीं",weatherUpdated:"अंतिम अपडेट:",
+temp:"तापमान",feels:"अनुभूत तापमान",humidity:"आर्द्रता",wind:"हवा की गति",weatherOnline:"Open-Meteo से लाइव जानकारी"
+},
+es:{
+hero:"Un viaje por la grandeza de las civilizaciones y los imperios",
+heroBottom:"Desplázate hacia abajo para descubrir la historia ↓",
+intro:"Descubre las civilizaciones que cambiaron la historia humana, desde las primeras ciudades hasta los grandes imperios.",
+navCivilizations:"Civilizaciones",navMap:"Mapa mundial",navCompare:"Comparar",navWar:"Batalla de civilizaciones",navWeather:"Clima",
+civilizationsTitle:"Civilizaciones históricas — de la más antigua a la más reciente",
+mapTitle:"Mapa histórico del mundo",mapHeading:"Mapa mundial con fronteras actuales",
+mapExplanation:"Al elegir una civilización, se resaltan aproximadamente los países actuales relacionados. No es una reconstrucción exacta de las fronteras históricas.",
+mapButton:"Mostrar en el mapa",compareTitle:"Comparar civilizaciones",compareHeading:"Elige dos civilizaciones para comparar",compareButton:"Comparar",
+warTitle:"⚔️ Batalla de civilizaciones",warHeading:"¡Elige dos civilizaciones!",warExplain:"Elige dos civilizaciones; el resultado de la batalla se simula al azar.",warStart:"Iniciar batalla ⚔️",
+weatherTitle:"🌍 Clima en vivo de 20 ciudades",weatherHeading:"Clima actual en ciudades del mundo",weatherExplain:"Temperatura actual, sensación térmica, humedad y velocidad del viento. Se necesita internet.",
+refreshWeather:"🔄 Actualizar clima",footerDescription:"Enciclopedia de civilizaciones e imperios",
+flagTitle:"Bandera moderna del país representativo",flagNote:"Esta es la bandera moderna de un país representativo, no necesariamente una bandera histórica.",
+inventions:"Inventos y logros importantes",majorReligion:"Religión predominante / creencias",victories:"Guerras y victorias importantes",lastWar:"Última guerra importante del período tratado",
+mapLoading:"Cargando mapa...",mapFailed:"No se pudieron cargar los datos del mapa. Comprueba internet.",
+mapHint:"Elige una civilización para comenzar.",mapApprox:"Los países resaltados son referencias modernas aproximadas, no fronteras históricas exactas.",
+warReady:"¿Listo, comandante?",warSame:"¡Elige dos civilizaciones diferentes!",warWinner:"🏆 Ganador:",warLost:"perdió esta batalla simulada.",warWon:"¡ganó esta batalla simulada!",warAgain:"Otra batalla",warDisclaimer:"El resultado es aleatorio y no es una reconstrucción histórica.",
+weatherLoading:"Cargando datos meteorológicos...",weatherError:"Datos no disponibles",weatherUpdated:"Última actualización:",
+temp:"Temperatura",feels:"Sensación térmica",humidity:"Humedad",wind:"Velocidad del viento",weatherOnline:"Datos en vivo de Open-Meteo"
+}
+};
+
+const cityNames={
+fa:["تهران","بندرعباس","شیراز","اصفهان","مشهد","تبریز","استانبول","لندن","پاریس","رم","آتن","قاهره","دهلی","پکن","توکیو","نیویورک","مسکو","مادرید","دبی","باکو"],
+en:["Tehran","Bandar Abbas","Shiraz","Isfahan","Mashhad","Tabriz","Istanbul","London","Paris","Rome","Athens","Cairo","Delhi","Beijing","Tokyo","New York","Moscow","Madrid","Dubai","Baku"],
+hi:["तेहरान","बंदर अब्बास","शिराज़","इस्फ़हान","मशहद","तबरेज़","इस्तांबुल","लंदन","पेरिस","रोम","एथेंस","काहिरा","दिल्ली","बीजिंग","टोक्यो","न्यूयॉर्क","मॉस्को","मैड्रिड","दुबई","बाकू"],
+es:["Teherán","Bandar Abbas","Shiraz","Isfahán","Mashhad","Tabriz","Estambul","Londres","París","Roma","Atenas","El Cairo","Delhi","Pekín","Tokio","Nueva York","Moscú","Madrid","Dubái","Bakú"]
+};
+const weatherCities=[
+[35.69,51.39],[27.18,56.27],[29.59,52.58],[32.65,51.67],[36.30,59.60],
+[38.08,46.29],[41.01,28.97],[51.51,-0.13],[48.86,2.35],[41.90,12.50],
+[37.98,23.73],[30.04,31.24],[28.61,77.21],[39.90,116.40],[35.68,139.69],
+[40.71,-74.01],[55.75,37.62],[40.42,-3.70],[25.20,55.27],[40.41,49.87]
+];
+
+let lang="fa",worldFeatures=[],mapSvg,projection,path;
+
+function t(key){return ui[lang][key]||ui.fa[key]||key}
+function empireName(e){return lang==="fa"?e.name:e[lang]||e.en}
+function fact(e,index){
+if(lang==="fa")return [e.capital,e.start,e.end,e.peak,e.area,e.army,e.language,e.religion,e.king][index];
+const arr=e.facts[lang];
+return Array.isArray(arr)?arr[index]:(arr&&arr[index])||e.facts.en[index];
+}
+function localized(obj){
+return obj[lang]||obj.en||obj.fa;
+}
+function makeList(items){
+return "<ul>"+items.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+}
+function render(){
+const list=document.getElementById("civilizationList");
+list.innerHTML="";
+empires.forEach(e=>{
+const s=document.createElement("section");
+s.className="paper civilization";
+s.id=e.id;
+const rows=fieldKeys.map((k,i)=>
+`<p><b>${fieldLabels[lang][i]}:</b> ${fact(e,i)}</p>`
+).join("");
+const inv=localized(e.inventions);
+s.innerHTML=`
+<h2>${empireName(e)}</h2>
+<div class="details">
+<p><b>${lang==="fa"?"معرفی":lang==="hi"?"परिचय":lang==="es"?"Descripción":"Introduction"}:</b> ${lang==="fa"?e.desc:e.facts[lang][0]}</p>
+${rows}
+</div>
+<div class="flag-box">
+<div class="flag">${e.flag}</div>
+<div>
+<h3>${t("flagTitle")}</h3>
+<p>${t("flagNote")}</p>
+</div>
+</div>
+<div class="king-box">
+<div class="portrait-frame">
+<img src="${e.img}" alt="${e.king}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;display:grid;place-items:center;height:100%;text-align:center;color:#563921;padding:8px&quot;>Image not found<br>${e.img}</div>')">
+</div>
+<div class="king-text">
+<b>${fieldLabels[lang][8]}: ${fact(e,8)}</b>
+<p class="small">${lang==="fa"?"تصویر فرمانروا در قاب تاریخی":lang==="hi"?"ऐतिहासिक चित्र फ्रेम":lang==="es"?"Retrato en marco histórico":"Portrait in a historical frame"}</p>
+</div>
+</div>
+<div class="info-panel">
+<h3>⚙️ ${t("inventions")}</h3>
+<ul class="invention-list">${inv.map(x=>`<li>${x}</li>`).join("")}</ul>
+</div>
+<div class="info-panel">
+<h3>🛐 ${t("majorReligion")}</h3>
+<p>${localized(e.religion)}</p>
+</div>
+<div class="info-panel">
+<h3>⚔️ ${t("victories")}</h3>
+<p>${localized(e.wars)}</p>
+</div>
+<div class="info-panel">
+<h3>📜 ${t("lastWar")}</h3>
+<p>${localized(e.last)}</p>
+</div>
+<div class="action-row">
+<button onclick="goMap('${e.id}')">${t("mapButton")}</button>
+</div>`;
+list.appendChild(s);
+});
+fillSelects();
+}
+function fillSelects(){
+["mapSelect","firstEmpire","secondEmpire","warFirst","warSecond"].forEach(id=>{
+const el=document.getElementById(id);
+const old=el.value;
+el.innerHTML="";
+empires.forEach(e=>{
+const o=document.createElement("option");
+o.value=e.id;o.textContent=empireName(e);el.appendChild(o);
+});
+if(empires.some(e=>e.id===old))el.value=old;
+});
+}
+function applyLanguage(){
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(el=>{
+const key=el.dataset.i;
+el.textContent=t(key);
+});
+document.getElementById("heroText").textContent=t("hero");
+document.getElementById("heroBottom").textContent=t("heroBottom");
+document.getElementById("introText").textContent=t("intro");
+document.getElementById("mapStatus").textContent=t("mapHint");
+document.getElementById("warResult").textContent=t("warReady");
+document.getElementById("weatherStatus").textContent=t("weatherLoading");
+const theme=document.getElementById("themeSelect");
+theme.options[0].textContent=lang==="fa"?"📜 پیش‌فرض":lang==="hi"?"📜 सामान्य":lang==="es"?"📜 Predeterminado":"📜 Default";
+theme.options[1].textContent=lang==="fa"?"🌙 تاریک":lang==="hi"?"🌙 गहरा":lang==="es"?"🌙 Oscuro":"🌙 Dark";
+theme.options[2].textContent=lang==="fa"?"☀️ روشن":lang==="hi"?"☀️ हल्का":lang==="es"?"☀️ Claro":"☀️ Light";
+}
+function goMap(id){
+document.getElementById("mapSelect").value=id;
+document.getElementById("worldmap").scrollIntoView({behavior:"smooth",block:"start"});
+setTimeout(()=>showMap(id),350);
+}
+function showMap(id){
+const e=empires.find(x=>x.id===id);
+if(!e)return;
+document.getElementById("mapStatus").textContent=
+empireName(e)+" — "+(lang==="fa"?e.area:e.facts.en[4])+" | "+t("mapApprox");
+if(!worldFeatures.length)return;
+mapSvg.selectAll("path.country").attr("class",d=>
+"country "+(e.countries.some(c=>isoNum[c]===Number(d.id))?"selected":"")
+);
+}
+const isoNum={
+AFG:4,ARE:784,ARG:32,ARM:51,AUS:36,AUT:40,AZE:31,BEL:56,BEN:204,BFA:854,
+BGD:50,BGR:100,BHR:48,BIH:70,BOL:68,CAN:124,CHE:756,CHL:152,CHN:156,CIV:384,
+CMR:120,COG:178,COL:170,CUB:192,CZE:203,DEU:276,DNK:208,DZA:12,EGY:818,ESP:724,
+FRA:250,GAB:266,GBR:826,GEO:268,GHA:288,GNQ:226,GRC:300,GTM:320,HRV:191,HUN:348,
+IND:356,IRL:372,IRN:364,IRQ:368,ISR:376,ITA:380,JOR:400,KEN:404,KHM:116,KOR:410,
+KWT:414,LAO:418,LBN:422,LBY:434,LKA:144,LTU:440,MAR:504,MEX:484,MLI:466,MMR:104,
+MNG:496,MYS:458,NAM:516,NER:562,NGA:566,NLD:528,NPL:524,NZL:554,OMN:512,PAK:586,
+PER:604,PHL:608,POL:616,PRK:408,PRT:620,QAT:634,ROU:642,SAU:682,SDN:729,SEN:686,
+SRB:688,SYR:760,TCD:148,TGO:768,TKM:795,TUN:788,TUR:792,TZA:834,UZB:860,VEN:862,
+VNM:704,YEM:887,ZAF:710
+};
+function initMap(){
+const svg=d3.select("#mapCanvas");mapSvg=svg;
+projection=d3.geoNaturalEarth1().fitSize([940,470],{type:"Sphere"});
+path=d3.geoPath(projection);
+d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topology=>{
+worldFeatures=topojson.feature(topology,topology.objects.countries).features;
+svg.selectAll("*").remove();
+svg.append("path").datum({type:"Sphere"}).attr("d",path)
+.attr("fill","#d8c79e").attr("stroke","#94764d");
+svg.selectAll("path.country").data(worldFeatures).join("path")
+.attr("class","country land").attr("d",path)
+.append("title").text(d=>"Country ID "+d.id);
+svg.append("path").datum(topojson.mesh(topology,topology.objects.countries,(a,b)=>a!==b))
+.attr("fill","none").attr("stroke","#9a825d").attr("stroke-width",.45).attr("d",path);
+showMap(document.getElementById("mapSelect").value||"persia");
+}).catch(()=>{
+svg.selectAll("*").remove();
+svg.append("text").attr("x",480).attr("y",220).attr("text-anchor","middle")
+.attr("fill","#563921").text(t("mapFailed"));
+});
+}
+function compare(){
+const a=empires.find(e=>e.id===document.getElementById("firstEmpire").value);
+const b=empires.find(e=>e.id===document.getElementById("secondEmpire").value);
+if(!a||!b)return;
+document.getElementById("comparisonResult").innerHTML=[a,b].map(e=>`
+<div class="compare-card">
+<h3>${empireName(e)} ${e.flag}</h3>
+${fieldKeys.map((k,i)=>`<div><b>${fieldLabels[lang][i]}:</b><br>${fact(e,i)}</div><hr style="border:0;border-top:1px solid #aa8a5d">`).join("")}
+<div><b>${t("inventions")}:</b>${makeList(localized(e.inventions))}</div>
+<div><b>${t("majorReligion")}:</b><p>${localized(e.religion)}</p></div>
+</div>`).join("");
+}
+function setupWar(){
+document.getElementById("warFirst").value="persia";
+document.getElementById("warSecond").value="rome";
+}
+function startWar(){
+const a=empires.find(e=>e.id===document.getElementById("warFirst").value);
+const b=empires.find(e=>e.id===document.getElementById("warSecond").value);
+const result=document.getElementById("warResult");
+if(!a||!b)return;
+if(a.id===b.id){result.textContent=t("warSame");return;}
+result.textContent=lang==="fa"?"سپاهیان در حال آماده‌سازی هستند...":lang==="hi"?"सेनाएँ तैयार हो रही हैं...":lang==="es"?"Los ejércitos se están preparando...":"Armies are preparing...";
+setTimeout(()=>{
+const winner=Math.random()<0.5?a:b;
+const loser=winner===a?b:a;
+result.innerHTML=`
+<h2>${t("warWinner")} ${empireName(winner)} ${winner.flag}</h2>
+<p>${empireName(winner)} ${t("warWon")}</p>
+<p>${empireName(loser)} ${t("warLost")}</p>
+<p>${t("warDisclaimer")}</p>
+<button onclick="startWar()">${t("warAgain")}</button>`;
+},1400);
+}
+const weatherIcons={
+0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",
+51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",
+71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",
+95:"⛈️",96:"⛈️",99:"⛈️"
+};
+async function loadWeather(){
+const grid=document.getElementById("weatherGrid");
+const status=document.getElementById("weatherStatus");
+status.textContent=t("weatherLoading");
+grid.innerHTML="";
+const jobs=weatherCities.map(async(coords,i)=>{
+const [lat,lon]=coords;
+try{
+const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=auto`;
+const response=await fetch(url);
+if(!response.ok)throw new Error("Weather unavailable");
+const data=await response.json(),c=data.current;
+return `<div class="weather-card">
+<h3>${cityNames[lang][i]}</h3>
+<div style="font-size:30px">${weatherIcons[c.weather_code]||"🌍"}</div>
+<div class="weather-temp">${c.temperature_2m}°C</div>
+<p>${t("feels")}: ${c.apparent_temperature}°C</p>
+<p>${t("humidity")}: ${c.relative_humidity_2m}%</p>
+<p>${t("wind")}: ${c.wind_speed_10m} km/h</p>
+</div>`;
+}catch(error){
+return `<div class="weather-card"><h3>${cityNames[lang][i]}</h3><p>${t("weatherError")}</p></div>`;
+}
+});
+const cards=await Promise.all(jobs);
+grid.innerHTML=cards.join("");
+status.textContent=t("weatherOnline")+" — "+t("weatherUpdated")+" "+new Date().toLocaleTimeString(lang==="fa"?"fa-IR":lang==="hi"?"hi-IN":lang==="es"?"es-ES":"en-GB");
+}
+document.getElementById("language").addEventListener("change",ev=>{
+lang=ev.target.value;
+applyLanguage();render();compare();showMap(document.getElementById("mapSelect").value);
+loadWeather();
+});
+document.getElementById("themeSelect").addEventListener("change",function(){
+document.body.classList.remove("theme-dark","theme-light");
+if(this.value==="dark")document.body.classList.add("theme-dark");
+if(this.value==="light")document.body.classList.add("theme-light");
+});
+document.getElementById("mapGo").addEventListener("click",()=>showMap(document.getElementById("mapSelect").value));
+document.getElementById("compareButton").addEventListener("click",compare);
+document.getElementById("startWar").addEventListener("click",startWar);
+document.getElementById("refreshWeather").addEventListener("click",loadWeather);
+
+applyLanguage();
+render();
+setupWar();
+initMap();
+compare();
+loadWeather();
+setInterval(loadWeather,10*60*1000);
+</script>
+</body>
+</html>
